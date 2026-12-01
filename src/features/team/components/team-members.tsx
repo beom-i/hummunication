@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import "@/features/home/components/home-motion.css";
 
 // Mockup only: placeholder people until team accounts are listed from the server.
-const teams = [
+type Member = { name: string; role: string; email: string; duties: string[]; photo?: string };
+const teams: { name: string; summary: string; members: Member[] }[] = [
   { name: "커뮤니케이션팀", summary: "주보와 카드뉴스, 광고 영상을 만들어요.", members: [
     { name: "김하늘", role: "팀장", email: "leader@example.com", duties: ["주보 검수", "일정 관리"] },
     { name: "이서준", role: "디자인", email: "design@example.com", duties: ["주보 표지", "설교 정리"] },
@@ -42,14 +42,17 @@ export function TeamMembers() {
               {team.members.map(member => (
                 <li key={member.email}>
                   <Card className="relative isolate h-full gap-0 overflow-hidden rounded-[10px] border border-bulletin-border bg-background p-[18px] shadow-none ring-0">
-                    <Image src="/images/templates/bulletin-glow.svg" alt="" width={270} height={252} className="pointer-events-none absolute top-[96px] left-1/2 -z-10 max-w-none -translate-x-1/2" />
-                    <div className="flex items-start justify-between">
-                      <Avatar className="size-12"><AvatarFallback className="bg-home-brand text-lg font-extrabold text-primary">{member.name.slice(1, 2)}</AvatarFallback></Avatar>
-                      <Badge variant="secondary">{member.role}</Badge>
+                    {/* Photo slot: shows member.photo once real profiles exist, a placeholder until then. */}
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-dashed border-bulletin-border bg-muted/40">
+                      {member.photo
+                        ? <Image src={member.photo} alt={`${member.name} 사진`} fill sizes="252px" className="object-cover" />
+                        : <div className="flex h-full flex-col items-center justify-center gap-1 text-xs tracking-[-0.36px] text-muted-foreground"><Image src="/images/home/nav-team.png" alt="" width={36} height={36} className="opacity-60" />프로필 사진</div>}
+                      <Badge variant="secondary" className="absolute top-2 right-2">{member.role}</Badge>
                     </div>
-                    <h3 className="mt-5 text-[22px] leading-7 font-extrabold tracking-[-0.66px]">{member.name}</h3>
+                    <h3 className="mt-4 text-[22px] leading-7 font-extrabold tracking-[-0.66px]">{member.name}</h3>
                     <p className="truncate text-sm leading-[17px] tracking-[-0.42px] text-muted-foreground">{member.email}</p>
                     <p className="mt-4 text-sm leading-5 tracking-[-0.42px]">{member.duties.join(" · ")}</p>
+                    <Image src="/images/templates/bulletin-glow.svg" alt="" width={270} height={252} className="pointer-events-none absolute -bottom-[180px] left-1/2 -z-10 max-w-none -translate-x-1/2" />
                   </Card>
                 </li>
               ))}
