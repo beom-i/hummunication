@@ -324,6 +324,7 @@
   --sender-paper: #2a1d07;
   --sender-foreground: #efeae4;
   --collage-glow: #515151;
+  --collage-dim: rgb(0 0 0 / 66%);
   --delete-overlay: rgb(0 0 0 / 40%);
   --sermon-red: #af282d;
   --sermon-title: #7e1d24;
