@@ -41,6 +41,7 @@
   --color-card: var(--card);
   --color-automation: var(--automation);
   --color-home-brand: var(--home-brand);
+  --color-success: var(--success);
   --color-brand-mark: var(--brand-mark);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-action: var(--hero-action);
@@ -140,6 +141,7 @@
 
 :root {
   --delete-overlay: rgb(0 0 0 / 40%);
+  --success: #5ee88a;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -246,8 +248,9 @@
   --sermon-title: #7e1d24;
   --family-paper: #efeae4;
   --family-brown: #4a2e0a;
-  --family-green: #5b7d41;
-  --family-names: #353535;
+  --family-photo-name: #57411d;
+  --family-answer-paper: #6a564a;
+  --family-answer-copy: #ece3d5;
   --art-black: #000;
   --family-copy: #4a3a2a;
   --family-photo: #64616b;
@@ -321,9 +324,11 @@
   --zip-action: #6bf395;
   --result-count: #b0b8c1;
   --result-border: #e5e8eb;
-  --sender-paper: #2a1d07;
+  --sender-paper: #332720;
+  --sender-name: #eae1d4;
   --sender-foreground: #efeae4;
   --collage-glow: #515151;
+  --collage-dim: rgb(0 0 0 / 66%);
   --delete-overlay: rgb(0 0 0 / 40%);
   --sermon-red: #af282d;
   --sermon-title: #7e1d24;

@@ -1,5 +1,4 @@
 .weekly-workspace { --progress-duration: 360ms; --progress-ease: cubic-bezier(0.22, 1, 0.36, 1); }
-.weekly-workspace:has(#weekly-form-errors) { padding-bottom: 164px; scroll-padding-bottom: 164px; }
 .weekly-workspace .weekly-content { flex-shrink: 0; }
 .weekly-heading { flex-shrink: 0; }
 .weekly-sermon-layout { width: calc(100% - 176px); max-width: 1200px; transition: padding-right var(--progress-duration) var(--progress-ease); }
@@ -13,6 +12,11 @@
 .weekly-content-frame[data-loading="true"] .weekly-skeleton-layer { opacity: 1; }
 .weekly-skeleton-layer[aria-hidden="true"] [data-slot="skeleton"] { animation: none; }
 .weekly-step-indicator span { transition: background-color 280ms ease, color 280ms ease; }
+.weekly-step-indicator [aria-current="step"] > span { position: relative; isolation: isolate; }
+.weekly-step-indicator [aria-current="step"] > span > span { animation: weekly-step-breathe 1.6s ease-in-out infinite; }
+.weekly-step-indicator [aria-current="step"] > span::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: inherit; opacity: 0; animation: weekly-step-ripple 1.6s ease-out infinite; }
+@keyframes weekly-step-breathe { 50% { box-shadow: 0 0 0 2px var(--home-brand); } }
+@keyframes weekly-step-ripple { from { opacity: 1; } to { scale: 1.8; opacity: 0; } }
 .publish-date-card { scale: 1; transition: background-color 300ms ease, border-color 300ms ease, scale 180ms cubic-bezier(.22, 1, .36, 1); }
 @media (hover: hover) { .publish-date-option:hover .publish-date-card:not([data-settled]) { scale: .985; } }
 .publish-date-option:active .publish-date-card, .publish-date-option:hover:active .publish-date-card { scale: .965; }
@@ -58,8 +62,9 @@
   from { transform: translate(calc(-1 * var(--card-x)), calc(-1 * var(--card-y))) rotate(0deg); }
   to { transform: translate(0, 0) rotate(var(--card-rotation)); }
 }
-.type-collage-card { opacity: 0.24; transition: opacity 240ms ease-out; }
-.type-collage-card[data-selected="true"] { opacity: 1; }
+.type-collage-card { position: relative; transition: opacity 240ms ease-out; }
+.type-collage-card::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: var(--collage-dim); pointer-events: none; transition: opacity 240ms ease-out; }
+.type-collage-card[data-selected="true"]::after { opacity: 0; }
 .type-collage-stage[data-empty="true"] .type-collage-card { opacity: 0.08; }
 .type-collage-slot:nth-child(3) { z-index: 3; }
 .type-collage-slot:nth-child(2), .type-collage-slot:nth-child(4) { z-index: 2; }
@@ -134,8 +139,8 @@
 @media (prefers-reduced-motion: reduce) {
   .publish-date-card { scale: 1 !important; transition: none; }
   .publish-date-check { transition: none; }
-  .weekly-sermon-layout, .weekly-content-frame .weekly-content, .weekly-skeleton-layer, .weekly-step-indicator span, .progress-collapse, .progress-toggle, .progress-toggle-title, .progress-toggle-current, .progress-list, .progress-step, .progress-circle, .progress-substep-collapse, .progress-substeps, .progress-substep, .progress-substep-label, .progress-substep-placeholder, .type-collage-card, .type-ring, .weekly-workspace .rich-editor * { transition: none !important; }
-  .weekly-workspace .weekly-page-enter, .weekly-skeleton-layer, .entry-splash { animation: none; }
+  .weekly-sermon-layout, .weekly-content-frame .weekly-content, .weekly-skeleton-layer, .weekly-step-indicator span, .progress-collapse, .progress-toggle, .progress-toggle-title, .progress-toggle-current, .progress-list, .progress-step, .progress-circle, .progress-substep-collapse, .progress-substeps, .progress-substep, .progress-substep-label, .progress-substep-placeholder, .type-collage-card, .type-collage-card::after, .type-ring, .weekly-workspace .rich-editor * { transition: none !important; }
+  .weekly-workspace .weekly-page-enter, .weekly-skeleton-layer, .entry-splash, .weekly-step-indicator [aria-current="step"] > span > span, .weekly-step-indicator [aria-current="step"] > span::after { animation: none; }
   .type-collage-stage[data-introducing="true"] .type-collage-slot { animation: none; }
   .weekly-step-skeleton [data-slot="skeleton"], .weekly-workspace[aria-busy="true"] [data-slot="skeleton"], .progress-sidebar[data-loading="true"] .progress-substep-placeholder { animation: none; }
 }

@@ -15,8 +15,6 @@ const pretendard = localFont({
   variable: "--font-card-body",
   preload: false,
 });
-const katibeh = localFont({ src: "../../../public/fonts/katibeh/Katibeh-Regular.ttf", weight: "400", display: "swap", variable: "--font-card-display", preload: false });
-const hand = localFont({ src: "../../../public/fonts/just-another-hand/JustAnotherHand-Regular.ttf", weight: "400", display: "swap", variable: "--font-card-hand", preload: false });
 
 async function AuthenticatedWorkspace({ children }: { children: React.ReactNode }) {
   const db = await createClient();
@@ -36,5 +34,5 @@ async function AuthenticatedWorkspace({ children }: { children: React.ReactNode 
 }
 
 export default function WorkspaceLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`home-theme min-h-svh ${workspaceFont.variable} ${pretendard.variable} ${katibeh.variable} ${hand.variable}`}><Suspense fallback={<main className="flex min-h-svh items-center justify-center" aria-busy="true"><Spinner className="size-6" aria-label="불러오는 중" /></main>}><AuthenticatedWorkspace>{children}</AuthenticatedWorkspace></Suspense></div>;
+  return <div className={`home-theme min-h-svh ${workspaceFont.variable} ${pretendard.variable}`}><Suspense fallback={<main className="flex min-h-svh items-center justify-center" aria-busy="true"><Spinner className="size-6" aria-label="불러오는 중" /></main>}><AuthenticatedWorkspace>{children}</AuthenticatedWorkspace></Suspense></div>;
 }

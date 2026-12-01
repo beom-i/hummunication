@@ -7,7 +7,7 @@ function canvasBytes(canvas: HTMLCanvasElement, format: "png" | "jpeg") {
   return Uint8Array.from(binary, character => character.charCodeAt(0));
 }
 
-export async function exportCards(ids: string[], format: "png" | "jpeg", zip: boolean) {
+export async function exportCards(ids: string[], format: "png" | "jpeg", zip: boolean, date: string) {
   await document.fonts.ready;
   const html = document.querySelector<HTMLElement>("[data-export-html]");
   if (!html || !ids.length) throw new Error("Preview unavailable");
@@ -32,7 +32,7 @@ export async function exportCards(ids: string[], format: "png" | "jpeg", zip: bo
   const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: zip ? "application/zip" : `image/${format}` }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = zip ? "hummunication-weekly.zip" : files[0].name;
+  link.download = zip ? `hub-weekly-${date}.zip` : files[0].name;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

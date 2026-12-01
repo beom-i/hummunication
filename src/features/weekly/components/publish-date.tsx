@@ -15,7 +15,7 @@ export function PublishDate({ lockedDate }: { lockedDate?: string }) {
 
   return (
     <section className="mx-auto mt-[62px] w-full max-w-[528px] px-6 max-md:mt-12">
-        <fieldset className="w-full" aria-invalid={!!errors.date} aria-describedby={errors.date ? "weekly-form-errors" : undefined}>
+        <fieldset className="w-full" aria-invalid={!!errors.date}>
           <legend className="sr-only">주보 발행 날짜</legend>
           <FieldGroup className="gap-4">
             {options.map((option) => (

@@ -6,3 +6,9 @@
 .rich-editor-content s { text-decoration: line-through; }
 
 .rich-editor[data-empty="true"] .rich-editor-content p:first-child::before { content: "설교 정리 내용을 입력하거나 붙여넣어 주세요"; float: left; height: 0; color: var(--muted-foreground); pointer-events: none; }
+
+/* Page guides: where the next card news page starts, and lines used on the cover instead. */
+.rich-editor-page-break { display: block; position: relative; height: 0; margin: 10px -20px 12px; border-top: 1px dashed var(--muted-foreground); user-select: none; pointer-events: none; }
+.rich-editor-page-break::after { content: attr(data-label); position: absolute; top: -9px; right: 20px; padding: 0 6px; border-radius: 9999px; background: var(--muted); color: var(--muted-foreground); font-size: 11px; line-height: 18px; }
+.rich-editor-content .rich-editor-excluded { color: var(--muted-foreground); }
+.rich-editor-content .rich-editor-excluded::after { content: attr(data-label); margin-left: 6px; font-size: 11px; }

@@ -39,3 +39,9 @@ export function weeklyErrorMessages(errors: FieldErrors<WeeklyFormData>): Messag
   visit(errors, "");
   return messages.filter(item => item.path !== "root" || !messages.some(other => other.path !== "root" && (other.message === item.message || errors.root?.type === "INVALID_INPUT"))).slice(0, 3);
 }
+
+// Toasts show one problem at a time; fixing it reveals the next.
+export function firstWeeklyError(errors: FieldErrors<WeeklyFormData>) {
+  const [first] = weeklyErrorMessages(errors);
+  return first && (first.label ? `${first.label}: ${first.message}` : first.message);
+}
