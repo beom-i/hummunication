@@ -87,7 +87,6 @@
   --hero-foreground: #f3f3f3;
   --hero-action: rgb(255 255 255 / 14%);
   --bulletin-border: #30302f;
-  --bulletin-hover: rgb(255 255 255 / 6%);
   --window: rgb(22 22 21 / 20%);
   --window-line: #30302f;
   --step-halo: rgb(161 161 161 / 8%);
@@ -119,19 +118,19 @@
   color: var(--sidebar-foreground);
 }
 
-.bulletin-surface::after { content: ""; position: absolute; inset: 0; background: var(--bulletin-hover); opacity: 0; pointer-events: none; transition: opacity 240ms ease-out; }
+.bulletin-glow { transform-origin: 50% 40%; transition: transform 480ms ease-out, opacity 480ms ease-out; }
 .bulletin-arrow { transition: transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .home-bulletin-card:has(:focus-visible) { z-index: 1; }
-.home-bulletin-card:has(:focus-visible) .bulletin-surface::after { opacity: 1; }
+.home-bulletin-card:has(:focus-visible) .bulletin-glow { transform: scale(1.35); }
 .home-bulletin-card:has(:focus-visible) .bulletin-arrow { transform: rotate(360deg) scale(1.08); }
 @media (hover: hover) {
-  .home-bulletin-card:hover .bulletin-surface::after { opacity: 1; }
+  .home-bulletin-card:hover .bulletin-glow { transform: scale(1.35); }
   .home-bulletin-card:hover .bulletin-arrow { transform: rotate(360deg) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-heading-motion, .home-hero-motion, .home-hero-light { animation: none; }
-  .bulletin-arrow { transition: none; }
+  .bulletin-glow, .bulletin-arrow { transition: none; }
 }
 
 :root {

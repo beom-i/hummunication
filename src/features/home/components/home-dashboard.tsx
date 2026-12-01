@@ -86,7 +86,7 @@ export function HomeDashboard({ onCreate }: { onCreate: () => void }) {
               <Card key={bulletin.id} data-bulletin-id={bulletin.id} className="bulletin-card home-bulletin-card relative isolate min-h-[164px] w-full self-start gap-0 overflow-visible rounded-[10px] bg-transparent p-0 shadow-none ring-0">
                 <div className="bulletin-surface relative overflow-hidden rounded-[10px] border border-bulletin-border">
                   <div className="pointer-events-none relative flex h-[162px] items-start justify-between bg-background px-[18px] pt-[18px] pb-4">
-                    <Image src="/images/templates/bulletin-glow.svg" alt="" width={270} height={252} className="pointer-events-none absolute top-[83px] left-1/2 max-w-none -translate-x-1/2" />
+                    <Image src="/images/templates/bulletin-glow.svg" alt="" width={270} height={252} className="bulletin-glow pointer-events-none absolute top-[83px] left-1/2 max-w-none -translate-x-1/2" />
                     <div className="relative flex flex-col gap-1">
                       <p className="text-sm leading-[17px] tracking-[-0.42px] text-muted-foreground">{bulletin.publishedAt} 발행</p>
                       <h3 className="text-[22px] leading-[28px] font-extrabold tracking-[-0.66px]">{bulletin.month}<br />{bulletin.week} 주보</h3>
