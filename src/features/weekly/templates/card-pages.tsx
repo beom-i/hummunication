@@ -26,7 +26,8 @@ export function CardPagesProvider({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
         const familyPages = families.map(group => paginateCardRows([{ label: group.leader_name, text: group.leader_answer }, ...group.members.map(person => ({ label: person.name, text: person.answer }))], measure, 535));
         measure.className = "template-text-measure sender-card-prayers";
-        const senderPages = (senders ?? []).map(sender => paginateCardRows(sender.prayer.split(/\n+/).filter(line => line.trim()).map((text, i) => ({ label: String(i + 1), text })), measure, 340));
+        // One prayer per input line; the design starts each sentence of a prayer on its own line.
+        const senderPages = (senders ?? []).map(sender => paginateCardRows(sender.prayer.split(/\n+/).filter(line => line.trim()).map((text, i) => ({ label: String(i + 1), text: text.trim().replace(/([.?!])\s+(?=\S)/g, "$1\n") })), measure, 482));
         setResult({ source: { families, senders }, pages: { families: familyPages, senders: senderPages } });
       } finally { measure.remove(); }
     }, 80);
