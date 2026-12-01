@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { CheckIcon, InfoIcon, TriangleAlertIcon, Loader2Icon } from "lucide-react"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
@@ -11,9 +11,15 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      position="bottom-center"
+      // Float above the fixed weekly footer / download bar so its buttons stay clickable.
+      offset={{ bottom: 112 }}
+      mobileOffset={{ bottom: 88 }}
       icons={{
         success: (
-          <CircleCheckIcon className="size-4" />
+          <span className="grid size-6 place-items-center rounded-full bg-success text-primary">
+            <CheckIcon className="size-3.5" strokeWidth={3.2} />
+          </span>
         ),
         info: (
           <InfoIcon className="size-4" />
@@ -22,7 +28,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           <TriangleAlertIcon className="size-4" />
         ),
         error: (
-          <OctagonXIcon className="size-4" />
+          <span className="grid size-6 place-items-center rounded-full bg-destructive text-sm font-black text-primary-foreground">!</span>
         ),
         loading: (
           <Loader2Icon className="size-4 animate-spin" />
@@ -30,15 +36,19 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
+          "--normal-bg": "var(--primary)",
+          "--normal-text": "var(--primary-foreground)",
+          "--normal-border": "transparent",
+          "--border-radius": "9999px",
+          "--width": "560px",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          toast: "cn-toast inset-x-0! mx-auto! w-fit! max-w-full! gap-3! py-3.5! pr-[22px]! pl-4! text-[15px]! tracking-[-0.3px]! shadow-[0_8px_24px_rgb(0_0_0/18%)]!",
+          icon: "m-0! size-6!",
+          title: "font-semibold!",
+          description: "text-primary-foreground/70!",
         },
       }}
       {...props}

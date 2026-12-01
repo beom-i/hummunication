@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { initialWeeklyValues } from "../src/features/weekly/utils/initial-values.ts";
-import { weeklyErrorMessages } from "../src/features/weekly/utils/form-feedback.ts";
+import { weeklyErrorMessages, firstWeeklyError } from "../src/features/weekly/utils/form-feedback.ts";
 import { paginateSermon } from "../src/features/weekly/utils/sermon-pagination.ts";
 const html = paginateSermon({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "고정 서식", marks: [{ type: "bold" }, { type: "textStyle", attrs: { color: "#B92330", fontSize: "32px" } }] }] }] }, { innerHTML: "", getBoundingClientRect: () => ({ height: 0 }) }).join("");
 assert.equal(html.includes("style="), false, "Template output must ignore legacy color and size");
@@ -32,4 +32,6 @@ delete queuedErrors.sermon.speaker;
 assert.deepEqual(weeklyErrorMessages(queuedErrors).map(item => item.path), ["sermon.title", "sermon.bible", "sermon.content"], "Resolving an error must reveal the next error without discarding hidden errors");
 delete queuedErrors.sermon.title;
 assert.deepEqual(weeklyErrorMessages(queuedErrors).map(item => item.path), ["sermon.bible", "sermon.content", "families.0.name"]);
+assert.equal(firstWeeklyError(errors), "설교자: 설교자를 입력해 주세요");
+assert.equal(firstWeeklyError({}), undefined);
 console.log("PASS: new drafts default to the next Korean Sunday and all nested field errors share one labelled summary");

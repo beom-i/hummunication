@@ -11,7 +11,7 @@ import { invalidInput, type AppError } from "@/lib/result";
 import type { WeeklyRecord } from "@/features/weekly/schemas";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm, useWatch, type FieldErrors, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { reportServerError } from "@/features/auth/utils/report-server-error";
@@ -27,7 +27,7 @@ import { useWeeklyTransition } from "../hooks/use-weekly-transition";
 import { weeklyHeading, weeklyLocation, weeklyIndicatorStep, boundedEntryIndex } from "../utils/workflow";
 import { sidebarOffset } from "@/features/workspace/utils/sidebar-offset";
 import { initialWeeklyValues } from "../utils/initial-values";
-import { WeeklyFormErrors } from "./weekly-form-errors";
+import { firstWeeklyError } from "../utils/form-feedback";
 import { WeeklyStepContent } from "./weekly-step-content";
 import "./weekly-workspace.css";
 import { weeklyDefaultValues, weeklyDraftSchema, weeklySchema, type WeeklyFormData } from "../schemas";
@@ -81,6 +81,9 @@ export function WeeklyWorkspace() {
 
   const showSaveError = (error: AppError) => {
     setFormErrors(methods, error);
+    const fields = Object.fromEntries(Object.entries(error.fields ?? {}).map(([path, [message]]) => [path.replace(/^values\./, ""), { message }]));
+    const date = getValues("date");
+    toast.error(`저장하지 못했어요 · ${firstWeeklyError(fields as FieldErrors<WeeklyFormData>) ?? error.message}`, error.code === "CONFLICT" ? { action: { label: "저장된 주보 열기", onClick: () => window.open(bulletinHref(date), "_blank", "noreferrer") } } : undefined);
     if (error.code === "UNAUTHORIZED") reportServerError(error);
   };
   const finishIntro = useCallback(() => window.history.replaceState(null, "", "/weekly?step=1"), []);
@@ -101,7 +104,7 @@ export function WeeklyWorkspace() {
       if (!result.ok) { showSaveError(result.error); return; }
       stored.current = result.data;
       reset(result.data.data);
-      toast.success("저장했어요", { description: "팀에서 함께 확인할 수 있어요" });
+      toast.success("저장했어요");
       if (close) {
         endBulletinEdit(result.data.id);
         router.push(bulletinHref(result.data.id));
@@ -114,6 +117,7 @@ export function WeeklyWorkspace() {
     } catch {
       const message = "저장 결과와 연결을 확인해 주세요. 현재 입력은 유지됩니다";
       setError("root", { type: "server", message });
+      toast.error(`저장하지 못했어요 · ${message}`);
     }
   });
   const finishContent = () => navigate(3);
@@ -125,28 +129,35 @@ export function WeeklyWorkspace() {
     if (getValues("sections").includes("family")) return navigate(2, "families");
     afterFamily();
   };
+  // Validate this step's fields and toast only the first problem.
+  const check = async (names: FieldPath<WeeklyFormData> | FieldPath<WeeklyFormData>[]) => {
+    if (await trigger(names)) return true;
+    const fields = Object.fromEntries([names].flat().map(name => [name, methods.getFieldState(name).error]));
+    toast.error(firstWeeklyError(fields as FieldErrors<WeeklyFormData>) ?? "입력 내용을 확인해 주세요");
+    return false;
+  };
   const next = async () => {
     if (step === 1) {
-      if (!await trigger("date")) return;
+      if (!await check("date")) return;
       if (!editingId) methods.setValue("sermon.date", getValues("date"));
       navigate(2);
       return;
     }
     const sections = getValues("sections");
     if (view === "options") {
-      if (!await trigger("sections")) return;
+      if (!await check("sections")) return;
       if (sections.includes("sermon")) navigate(2, "sermon");
       else if (sections.includes("family")) navigate(2, "families");
       else afterFamily();
     } else if (view === "sermon") {
-      if (await trigger(["sermon.date", "sermon.speaker", "sermon.title", "sermon.bible"])) navigate(2, "sermon-preview");
-    } else if (view === "sermon-preview") { if (await trigger("sermon.content")) afterSermon(); }
-    else if (view === "families") { if (await trigger("families")) afterFamily(); }
+      if (await check(["sermon.date", "sermon.speaker", "sermon.title", "sermon.bible"])) navigate(2, "sermon-preview");
+    } else if (view === "sermon-preview") { if (await check("sermon.content")) afterSermon(); }
+    else if (view === "families") { if (await check("families")) afterFamily(); }
     else if (view === "family-card-edit") {
-      if (await trigger(`families.${groupIndex}`)) navigate(2, "families");
+      if (await check(`families.${groupIndex}`)) navigate(2, "families");
     }
-    else if (view === "senders") { if (await trigger("senders")) finishContent(); }
-    else if (view === "sender-edit") { if (await trigger(`senders.${senderIndex}`)) navigate(2, "senders"); }
+    else if (view === "senders") { if (await check("senders")) finishContent(); }
+    else if (view === "sender-edit") { if (await check(`senders.${senderIndex}`)) navigate(2, "senders"); }
     else finishContent();
   };
   const back = () => {
@@ -193,7 +204,7 @@ export function WeeklyWorkspace() {
           </div>}
           {loading && <span role="status" className="sr-only">화면을 불러오는 중이에요</span>}
       </div>
-      <WeeklyFooter feedback={<WeeklyFormErrors errors={errors} date={getValues("date")} />} nextDisabled={step === 2 && view === "options" && !sections.length} onBack={back} onSave={() => save()} busy={pending} showSave={step !== 3} onNext={step !== 3 ? next : () => save(true)} nextLabel={nextLabel} />
+      <WeeklyFooter nextDisabled={step === 2 && view === "options" && !sections.length} onBack={back} onSave={() => save()} busy={pending} showSave={step !== 3} onNext={step !== 3 ? next : () => save(true)} nextLabel={nextLabel} />
       </main>
       </CardPagesProvider></SermonPagesProvider>
     </FormProvider>
