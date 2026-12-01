@@ -22,10 +22,10 @@ function NavigationIcon({ name }: { name: "home" | "card-news" | "team" }) {
   );
 }
 
-export function AppSidebar({ active = "home", onHome, onCardNews, onTeam, profile }: {
-  active?: "home" | "weekly";
+export function AppSidebar({ active = "home", onHome, onLineup, onTeam, profile }: {
+  active?: "home" | "weekly" | "team";
   onHome: () => void;
-  onCardNews: () => void;
+  onLineup: () => void;
   onTeam: () => void;
   profile: WorkspaceProfile;
 }) {
@@ -66,9 +66,9 @@ export function AppSidebar({ active = "home", onHome, onCardNews, onTeam, profil
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton isActive={active === "weekly"} onClick={() => navigate(onCardNews)} tooltip="카드뉴스 만들기" aria-label="카드뉴스 만들기"
+              <SidebarMenuButton isActive={active === "weekly"} onClick={() => navigate(onLineup)} tooltip="강단 라인업 자동화" aria-label="강단 라인업 자동화"
                 className="rounded-lg font-bold">
-                <NavigationIcon name="card-news" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">카드뉴스 만들기</span>
+                <NavigationIcon name="card-news" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">강단 라인업 자동화</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -77,7 +77,7 @@ export function AppSidebar({ active = "home", onHome, onCardNews, onTeam, profil
           <SidebarGroupLabel className="whitespace-nowrap group-data-[collapsible=icon]:mt-0">팀</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => navigate(onTeam)} tooltip="팀원 · 개발 중" aria-label="팀원"
+              <SidebarMenuButton isActive={active === "team"} onClick={() => navigate(onTeam)} tooltip="팀원" aria-label="팀원"
                 className="rounded-lg font-bold">
                 <NavigationIcon name="team" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">팀원</span>
               </SidebarMenuButton>

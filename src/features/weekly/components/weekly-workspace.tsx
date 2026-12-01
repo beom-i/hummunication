@@ -165,15 +165,22 @@ export function WeeklyWorkspace() {
     else if (view === "sender-edit") { if (await check(`senders.${senderIndex}`)) navigate(2, "senders"); }
     else finishContent();
   };
+  // 이전 goes to the last selected content screen before `index` (sermon → families → senders), else the type picker.
+  const contentBefore = (index: number) => {
+    const screens = [["sermon", "sermon-preview"], ["family", "families"], ["senders", "senders"]] as const;
+    const screen = screens.slice(0, index).reverse().find(([section]) => sections.includes(section));
+    if (screen) navigate(2, screen[1]); else navigate(2);
+  };
   const back = () => {
     if (step === 1) router.push(editingId ? bulletinHref(editingId) : "/home");
-    else if (step === 3) navigate(2);
+    else if (step === 3) contentBefore(3);
     else if (view === "options") navigate(1);
     else if (view === "sermon") navigate(2);
     else if (view === "sermon-preview") navigate(2, "sermon");
     else if (view === "family-card-edit") navigate(2, "families");
     else if (view === "sender-edit") navigate(2, "senders");
-    else if (view === "senders") { if (sections.includes("family")) navigate(2, "families"); else if (sections.includes("sermon")) navigate(2, "sermon-preview"); else navigate(2); }
+    else if (view === "families") contentBefore(1);
+    else if (view === "senders") contentBefore(2);
     else navigate(2);
   };
   const groupIndex = boundedEntryIndex(search.get("group"), families.length);

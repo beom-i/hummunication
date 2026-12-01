@@ -3,7 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
-import { toast } from "sonner";
 import { AppSidebar } from "./app-sidebar";
 import { useWorkspaceStartup } from "./workspace-startup";
 import { WorkIntro } from "./work-intro";
@@ -26,6 +25,9 @@ function WorkspaceContent({ children, profile }: { children: React.ReactNode; pr
   const { setOpen } = useSidebar();
   const weekly = pathname === "/weekly" || pathname === "/bulletins";
   const { entering } = useWorkspaceStartup();
+  let active: "home" | "weekly" | "team" = "home";
+  if (weekly) active = "weekly";
+  else if (pathname === "/team") active = "team";
   const [weeklyIntroStartedAt, setWeeklyIntroStartedAt] = useState<number | null>(null);
   const finishWeeklyIntro = useCallback(() => setWeeklyIntroStartedAt(null), []);
   const startWeekly = useCallback(() => {
@@ -37,12 +39,11 @@ function WorkspaceContent({ children, profile }: { children: React.ReactNode; pr
       router.push("/weekly?step=1");
     }));
   }, [router, setOpen, weeklyIntroStartedAt]);
-  const showComingSoon = () => toast("개발 중이에요", { position: "top-center", style: { pointerEvents: "none" } });
 
   return <StartWeeklyContext.Provider value={startWeekly}>
     <div className="home-scene flex min-h-svh w-full" data-view={weekly ? "weekly" : "home"} data-entering={entering}>
       <div className="contents" inert={entering || weeklyIntroStartedAt !== null}>
-        <AppSidebar profile={profile} active={weekly ? "weekly" : "home"} onHome={() => router.push("/home")} onCardNews={showComingSoon} onTeam={showComingSoon} />
+        <AppSidebar profile={profile} active={active} onHome={() => router.push("/home")} onLineup={() => { if (!weekly) startWeekly(); }} onTeam={() => router.push("/team")} />
         <SidebarTrigger aria-label="메뉴 열기" className="fixed top-4 left-4 z-20 bg-background md:hidden" />
         {children}
       </div>

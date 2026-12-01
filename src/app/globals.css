@@ -46,8 +46,6 @@
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-action: var(--hero-action);
   --color-bulletin-border: var(--bulletin-border);
-  --color-bulletin-photo-border: var(--bulletin-photo-border);
-  --color-bulletin-photo-shade: var(--bulletin-photo-shade);
   --color-window: var(--window);
   --color-window-line: var(--window-line);
   --color-step-halo: var(--step-halo);
@@ -89,8 +87,7 @@
   --hero-foreground: #f3f3f3;
   --hero-action: rgb(255 255 255 / 14%);
   --bulletin-border: #30302f;
-  --bulletin-photo-border: #000;
-  --bulletin-photo-shade: rgb(0 0 0 / 15%);
+  --bulletin-hover: rgb(255 255 255 / 6%);
   --window: rgb(22 22 21 / 20%);
   --window-line: #30302f;
   --step-halo: rgb(161 161 161 / 8%);
@@ -122,21 +119,19 @@
   color: var(--sidebar-foreground);
 }
 
-.bulletin-reveal { display: grid; grid-template-rows: 162px 0fr; transition: grid-template-rows 680ms cubic-bezier(0.42, 0, 0.15, 1); }
-.bulletin-photo { transform: translateY(-110px); transition: transform 680ms cubic-bezier(0.42, 0, 0.15, 1); }
-.bulletin-photo > .template-card { border: 0; border-radius: 0; box-shadow: none; }
+.bulletin-surface::after { content: ""; position: absolute; inset: 0; background: var(--bulletin-hover); opacity: 0; pointer-events: none; transition: opacity 240ms ease-out; }
+.bulletin-arrow { transition: transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .home-bulletin-card:has(:focus-visible) { z-index: 1; }
-.home-bulletin-card:has(:focus-visible) .bulletin-reveal { grid-template-rows: 162px 1fr; }
-.home-bulletin-card:has(:focus-visible) .bulletin-photo { transform: translateY(0); }
+.home-bulletin-card:has(:focus-visible) .bulletin-surface::after { opacity: 1; }
+.home-bulletin-card:has(:focus-visible) .bulletin-arrow { transform: rotate(360deg) scale(1.08); }
 @media (hover: hover) {
-  .home-bulletin-card:hover { z-index: 1; }
-  .home-bulletin-card:hover .bulletin-reveal { grid-template-rows: 162px 1fr; }
-  .home-bulletin-card:hover .bulletin-photo { transform: translateY(0); }
+  .home-bulletin-card:hover .bulletin-surface::after { opacity: 1; }
+  .home-bulletin-card:hover .bulletin-arrow { transform: rotate(360deg) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-heading-motion, .home-hero-motion, .home-hero-light { animation: none; }
-  .bulletin-reveal, .bulletin-photo { transition: none; }
+  .bulletin-arrow { transition: none; }
 }
 
 :root {
