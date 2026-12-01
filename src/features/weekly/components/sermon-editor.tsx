@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Controller, useFormContext } from "react-hook-form";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -45,7 +45,9 @@ function SermonFields() {
 
 export function SermonEditor({ preview }: { preview: boolean }) {
   const { control, setError, clearErrors, formState: { errors } } = useFormContext<WeeklyFormData>();
-  const { pages, loading } = useSermonPages();
+  const { pages, loading, ready, starts, header } = useSermonPages();
+  // Page 1 is the cover, so body pages start at 2; the first body page needs no line.
+  const guides = useMemo(() => ready ? [...header.map(paragraph => ({ paragraph, label: "표지 정보 · 본문 제외" })), ...starts.slice(1).map((start, index) => ({ ...start, label: `${index + 3}장 시작` }))] : undefined, [ready, header, starts]);
   const [page, setPage] = useState(0);
   const [expanded, setExpanded] = useState<number | null>(null);
   const [previewFont, setPreviewFont] = useState("");
@@ -81,7 +83,7 @@ export function SermonEditor({ preview }: { preview: boolean }) {
 
   return <>
     <ContentEditorLayout preview={
-    <section className="weekly-preview-panel" aria-label={preview ? "설교 본문 카드뉴스 미리보기" : "설교 표지 미리보기"} aria-busy={preview && loading}>
+    <section className={`weekly-preview-panel${preview ? " mt-7" : ""}`} aria-label={preview ? "설교 본문 카드뉴스 미리보기" : "설교 표지 미리보기"} aria-busy={preview && loading}>
       {previewContent}
     </section>
     }>
@@ -92,7 +94,7 @@ export function SermonEditor({ preview }: { preview: boolean }) {
           const result = richDocumentSchema.safeParse(value);
           if (!result.success) setError("sermon.content", { message: result.error.issues[0].message });
           else clearErrors("sermon.content");
-        }} onBlur={field.onBlur} invalid={!!errors.sermon?.content} />} />
+        }} onBlur={field.onBlur} invalid={!!errors.sermon?.content} guides={guides} />} />
       </Field> : <SermonFields />}
     </ContentEditorLayout>
     <Dialog open={expandedIndex !== null} onOpenChange={open => { if (!open) setExpanded(null); }}>

@@ -4,14 +4,14 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { richDocumentSchema, type RichDocument } from "@/components/ui/rich-text-editor/schemas";
 import type { WeeklyFormData } from "@/features/weekly/schemas";
-import { paginateSermon } from "../utils/sermon-pagination";
+import { paginateSermon, type SermonPagination } from "../utils/sermon-pagination";
 import "./sermon-cards.css";
 
-const SermonPages = createContext<{ pages: string[]; ready: boolean; loading: boolean }>({ pages: [""], ready: false, loading: true });
+const SermonPages = createContext<Omit<SermonPagination, "pages"> & { pages: string[]; ready: boolean; loading: boolean }>({ pages: [""], starts: [], header: [], ready: false, loading: true });
 export function SermonPagesProvider({ children }: { children: React.ReactNode }) {
   const { control } = useFormContext<WeeklyFormData>();
   const doc = useWatch({ control, name: "sermon.content" });
-  const [result, setResult] = useState<{ doc: RichDocument; pages: string[] } | null>(null);
+  const [result, setResult] = useState<SermonPagination & { doc: RichDocument } | null>(null);
   useEffect(() => {
     let cancelled = false;
     const timer = window.requestAnimationFrame(async () => {
@@ -25,11 +25,11 @@ export function SermonPagesProvider({ children }: { children: React.ReactNode })
         await document.fonts.load(getComputedStyle(measure).font).catch(() => {});
         if (cancelled) return;
         const parsed = richDocumentSchema.safeParse(doc);
-        if (parsed.success) setResult({ doc, pages: paginateSermon(parsed.data, measure) });
+        if (parsed.success) setResult({ doc, ...paginateSermon(parsed.data, measure) });
       } finally { measure.remove(); }
     });
     return () => { cancelled = true; window.cancelAnimationFrame(timer); };
   }, [doc]);
-  return <SermonPages.Provider value={{ pages: result?.pages ?? [""], ready: result?.doc === doc, loading: result === null }}>{children}</SermonPages.Provider>;
+  return <SermonPages.Provider value={{ pages: result?.pages ?? [""], starts: result?.starts ?? [], header: result?.header ?? [], ready: result?.doc === doc, loading: result === null }}>{children}</SermonPages.Provider>;
 }
 export const useSermonPages = () => useContext(SermonPages);

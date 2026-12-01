@@ -17,6 +17,8 @@ import { WeeklyStepSkeleton } from "./weekly-skeleton";
 import { SenderCard } from "../templates/sender-card";
 import { useCardPages } from "@/features/weekly/templates/card-pages";
 
+// Artifact ids are the download file names; two-digit numbers keep Finder order (sermon-02 before sermon-10).
+const two = (value: number) => String(value).padStart(2, "0");
 type Artifact = { id: string; category: string; label: string; page: string; element: React.ReactNode };
 
 export function WeeklyResults({ detail = false }: { detail?: boolean }) {
@@ -33,17 +35,17 @@ export function WeeklyResults({ detail = false }: { detail?: boolean }) {
     const artifacts: Artifact[] = [];
     if (sections.includes("thumbnail")) artifacts.push({ id: "bulletin-thumbnail", category: "주보 썸네일", label: "주보 썸네일", page: `${month}월 주보`, element: <BulletinCard /> });
     if (sections.includes("cover")) artifacts.push({ id: "bulletin-cover", category: "주보 표지", label: "주보 표지", page: `${month}월 주보`, element: <BulletinCard cover /> });
-    if (sections.includes("sermon")) for (let index = 0; index <= pages.length; index++) artifacts.push({ id: `sermon-${index + 1}`, category: "설교 정리", label: "설교 정리", page: `${index + 1}페이지`, element: <SermonCard index={index} /> });
+    if (sections.includes("sermon")) for (let index = 0; index <= pages.length; index++) artifacts.push({ id: `sermon-${two(index + 1)}`, category: "설교 정리", label: "설교 정리", page: `${index + 1}페이지`, element: <SermonCard index={index} /> });
     if (sections.includes("family") && families.length) artifacts.push({ id: "family-cover", category: "새가족 문답", label: "새가족 문답", page: "공통 표지", element: <FamilyCard index={0} /> });
     if (sections.includes("family")) families.forEach((group, groupIndex) => {
       for (let index = 1; index < 2 + (cardPages.families[groupIndex]?.length ?? 1); index++) {
         let label = `문답 ${index - 1}`;
         if (index === 1) label = "썸네일";
-        artifacts.push({ id: `family-${groupIndex + 1}-${index + 1}`, category: "새가족 문답", label: "새가족 문답", page: `${group.name} · ${label}`, element: <FamilyCard index={index} groupIndex={groupIndex} /> });
+        artifacts.push({ id: `family-${two(groupIndex + 1)}-${two(index + 1)}`, category: "새가족 문답", label: "새가족 문답", page: `${group.name} · ${label}`, element: <FamilyCard index={index} groupIndex={groupIndex} /> });
       }
     });
     if (sections.includes("senders")) (senders ?? []).forEach((sender, index) => {
-      (cardPages.senders[index] ?? [[]]).forEach((_, page) => artifacts.push({ id: `sender-${index + 1}-${page + 1}`, category: "파송자", label: "파송자", page: `${sender.name || "미입력"} · ${page + 1}페이지`, element: <SenderCard index={index} page={page} /> }));
+      (cardPages.senders[index] ?? [[]]).forEach((_, page) => artifacts.push({ id: `sender-${two(index + 1)}-${two(page + 1)}`, category: "파송자", label: "파송자", page: `${sender.name || "미입력"} · ${page + 1}페이지`, element: <SenderCard index={index} page={page} /> }));
     });
     return artifacts;
   }, [sections, families, senders, pages.length, month, cardPages.families, cardPages.senders]);
@@ -59,7 +61,7 @@ export function WeeklyResults({ detail = false }: { detail?: boolean }) {
     try {
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       const ids = (all ? artifacts : selected).map((artifact) => artifact.id);
-      await exportCards(ids, format === "jpeg" ? "jpeg" : "png", all || ids.length > 1);
+      await exportCards(ids, format === "jpeg" ? "jpeg" : "png", all || ids.length > 1, date);
       toast("결과물을 내려받았어요");
     } catch { toast.error("파일을 만들지 못했어요. 다시 시도해 주세요"); }
     finally { setDownloading(false); }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { initialWeeklyValues } from "../src/features/weekly/utils/initial-values.ts";
 import { weeklyErrorMessages, firstWeeklyError } from "../src/features/weekly/utils/form-feedback.ts";
 import { paginateSermon } from "../src/features/weekly/utils/sermon-pagination.ts";
-const html = paginateSermon({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "고정 서식", marks: [{ type: "bold" }, { type: "textStyle", attrs: { color: "#B92330", fontSize: "32px" } }] }] }] }, { innerHTML: "", getBoundingClientRect: () => ({ height: 0 }) }).join("");
+const html = paginateSermon({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "고정 서식", marks: [{ type: "bold" }, { type: "textStyle", attrs: { color: "#B92330", fontSize: "32px" } }] }] }] }, { innerHTML: "", getBoundingClientRect: () => ({ height: 0 }) }).pages.join("");
 assert.equal(html.includes("style="), false, "Template output must ignore legacy color and size");
 assert.ok(html.includes("<strong>"));
 const now = new Date("2026-11-14T03:00:00Z");
