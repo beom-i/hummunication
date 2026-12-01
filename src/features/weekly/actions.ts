@@ -29,7 +29,7 @@ export async function saveWeekly(input: unknown): Promise<Result<WeeklyRecord>> 
       return { ok: false, error: { code: "CONFLICT", message, fields: { "values.date": [message] } } };
     }
     if (error) return databaseFailure(error);
-    revalidatePath("/home"); revalidatePath("/bulletins");
+    // No revalidatePath: /home and /bulletins load on the client, and purging the router cache here froze later back/next navigation in /weekly.
     return getWeekly(values.date);
   });
 }

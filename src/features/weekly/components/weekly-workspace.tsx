@@ -40,7 +40,9 @@ export function WeeklyWorkspace() {
   const main = useRef<HTMLElement>(null);
   const [progressOpen, setProgressOpen] = useState(true);
   const [pending, startTransition] = useTransition();
-  const editingId = search.get("bulletin");
+  // Pre-save history entries have no bulletin param; after the first save they still mean this bulletin.
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const editingId = search.get("bulletin") ?? savedId;
   const [readyFor, setReadyFor] = useState<string | null | undefined>(undefined);
   const stored = useRef<WeeklyRecord | null>(null);
   const { step, view } = weeklyLocation(search);
@@ -51,6 +53,8 @@ export function WeeklyWorkspace() {
   const families = useWatch({ control: methods.control, name: "families" });
   const senders = useWatch({ control: methods.control, name: "senders" }) ?? [];
   useEffect(() => {
+    // Already showing this bulletin (just saved or returned via history): keep unsaved edits instead of reloading.
+    if (editingId && stored.current?.id === editingId) { setReadyFor(editingId); return; }
     let cancelled = false;
     const load = async () => {
       try {
@@ -110,6 +114,7 @@ export function WeeklyWorkspace() {
         router.push(bulletinHref(result.data.id));
       } else if (!editingId) {
         allowBulletinEdit(result.data.id);
+        setSavedId(result.data.id);
         const params = new URLSearchParams(window.location.search);
         params.set("bulletin", result.data.id);
         window.history.replaceState(null, "", `/weekly?${params}`);
