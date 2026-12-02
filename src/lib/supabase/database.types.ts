@@ -213,32 +213,26 @@ export type Database = {
       team_member: {
         Row: {
           created_at: string
-          duties: string
           email: string
           id: string
           name: string
           photo_path: string | null
-          role: string
           team: string
         }
         Insert: {
           created_at?: string
-          duties?: string
           email: string
           id?: string
           name: string
           photo_path?: string | null
-          role: string
           team: string
         }
         Update: {
           created_at?: string
-          duties?: string
           email?: string
           id?: string
           name?: string
           photo_path?: string | null
-          role?: string
           team?: string
         }
         Relationships: []

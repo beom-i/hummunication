@@ -6,7 +6,6 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -36,7 +35,7 @@ async function fetchMembers(): Promise<Result<Member[]>> {
 
 // Keyed by member, so each open starts from that member's values without syncing state in effects.
 function MemberForm({ member, onClose, onSaved }: { member: Member | "new"; onClose: () => void; onSaved: () => Promise<void> }) {
-  const form = useForm<MemberFormData>({ resolver: zodResolver(memberSchema), mode: "onTouched", defaultValues: member === "new" ? memberDefaultValues : { team: member.team, name: member.name, role: member.role, email: member.email, duties: member.duties } });
+  const form = useForm<MemberFormData>({ resolver: zodResolver(memberSchema), mode: "onTouched", defaultValues: member === "new" ? memberDefaultValues : { team: member.team, name: member.name, email: member.email } });
   const { control, register, handleSubmit, setValue, formState: { errors, isSubmitting } } = form;
   const [file, name] = useWatch({ control, name: ["photo", "name"] });
   const preview = useMemo(() => file ? URL.createObjectURL(file) : null, [file]);
@@ -89,9 +88,7 @@ function MemberForm({ member, onClose, onSaved }: { member: Member | "new"; onCl
             <Controller control={control} name="team" render={({ field }) => <Select value={field.value} onValueChange={field.onChange}><SelectTrigger id="member-team" className="w-full"><SelectValue /></SelectTrigger><SelectContent>{teamNames.map(team => <SelectItem key={team} value={team}>{team}</SelectItem>)}</SelectContent></Select>} />
           </Field>
           <Field data-invalid={!!errors.name}><FieldLabel htmlFor="member-name">이름</FieldLabel><Input id="member-name" placeholder="이름을 입력해 주세요" {...register("name")} aria-invalid={!!errors.name} /><FieldError errors={[errors.name]} /></Field>
-          <Field data-invalid={!!errors.role}><FieldLabel htmlFor="member-role">역할</FieldLabel><Input id="member-role" placeholder="예: 디자인" {...register("role")} aria-invalid={!!errors.role} /><FieldError errors={[errors.role]} /></Field>
           <Field data-invalid={!!errors.email}><FieldLabel htmlFor="member-email">이메일</FieldLabel><Input id="member-email" type="email" placeholder="name@example.com" {...register("email")} aria-invalid={!!errors.email} /><FieldError errors={[errors.email]} /></Field>
-          <Field data-invalid={!!errors.duties}><FieldLabel htmlFor="member-duties">담당</FieldLabel><Input id="member-duties" placeholder="쉼표로 구분해 주세요" {...register("duties")} aria-invalid={!!errors.duties} /><FieldError errors={[errors.duties]} /></Field>
           <FieldError errors={[errors.root]} />
           {confirmDelete
             ? <div className="flex items-center justify-end gap-2"><span className="mr-auto text-sm">이 팀원을 삭제할까요?</span><Button type="button" variant="outline" disabled={deleting} onClick={() => setConfirmDelete(false)}>취소</Button><Button type="button" variant="destructive" loading={deleting} onClick={remove}>삭제</Button></div>
@@ -142,16 +139,15 @@ export function TeamMembers() {
             </div>
             {!loading && !teamMembers.length && <p className="mt-[18px] text-sm text-muted-foreground">아직 팀원이 없어요. 오른쪽 위 추가하기로 넣어 주세요.</p>}
             <ul className="mt-[18px] grid grid-cols-4 gap-[18px] max-lg:grid-cols-2 max-sm:grid-cols-1">
-              {loading && Array.from({ length: 4 }, (_, index) => <li key={index} aria-hidden="true"><Skeleton className="h-[300px] rounded-[10px]" /></li>)}
+              {loading && Array.from({ length: 4 }, (_, index) => <li key={index} aria-hidden="true"><Skeleton className="h-[278px] rounded-[10px]" /></li>)}
               {teamMembers.map(member => (
                 <li key={member.id}>
-                  <Card className="home-bulletin-card relative isolate h-full gap-0 overflow-hidden rounded-[10px] border border-bulletin-border bg-background p-[18px] shadow-none ring-0">
-                    <PhotoSlot photo={member.photo} name={member.name}><Badge variant="secondary" className="absolute top-2 right-2">{member.role}</Badge></PhotoSlot>
+                  <Card className="home-bulletin-card relative isolate h-full gap-0 overflow-hidden rounded-[10px] border border-bulletin-border bg-background p-[18px] shadow-none ring-0 transition-[border-color,translate] duration-200 hover:-translate-y-0.5 hover:border-foreground/25 motion-reduce:hover:translate-y-0">
+                    <PhotoSlot photo={member.photo} name={member.name} />
                     <h3 className="mt-4 text-[22px] leading-7 font-extrabold tracking-[-0.66px]">{member.name}</h3>
                     <p className="truncate text-sm leading-[17px] tracking-[-0.42px] text-muted-foreground">{member.email}</p>
-                    <p className="mt-4 text-sm leading-5 tracking-[-0.42px]">{member.duties.split(",").map(duty => duty.trim()).filter(Boolean).join(" · ")}</p>
                     <Image src="/images/templates/bulletin-glow.svg" alt="" width={270} height={252} className="bulletin-glow pointer-events-none absolute -bottom-[180px] left-1/2 -z-10 max-w-none -translate-x-1/2" />
-                    <button type="button" className="absolute inset-0 rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${member.name} 정보 수정`} onClick={() => edit(member)} />
+                    <button type="button" className="absolute inset-0 cursor-pointer rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${member.name} 정보 수정`} onClick={() => edit(member)} />
                   </Card>
                 </li>
               ))}
