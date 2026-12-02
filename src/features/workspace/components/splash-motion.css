@@ -1,20 +1,19 @@
-.splash-c, .splash-o { animation: splash-letter-swap 1.75s both; }
-.splash-o { animation-delay: 36ms; }
-.splash-h, .splash-u { animation: splash-letter-rise 1.75s both; }
-.splash-u { animation-delay: 36ms; }
+/* Timeline from the v8.4 prototype: the rock dims at 3.2s, the mark blurs in at 3.7s, the bar fills from 4.0s to 5.6s. */
+.splash-rock { animation: splash-dim 1.6s 3.2s ease both; }
+.splash-mark { mix-blend-mode: difference; animation: splash-blur-in 1.2s 3.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.splash-bar { animation: splash-fade 0.6s 3.9s both; }
+.splash-bar > i { animation: splash-grow 1.6s 4s cubic-bezier(0.65, 0, 0.25, 1) both; }
+.entry-splash[data-still="true"] .splash-still { opacity: 1; animation: splash-still-grow 1.7s 2.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
 .entry-splash[data-exiting="true"] { animation: splash-exit 300ms ease-out both; }
-@keyframes splash-letter-swap {
-  0%, 15%, 100% { opacity: 1; translate: 0 0; }
-  32%, 65% { opacity: 0; translate: 0 -12px; }
-  84% { opacity: 1; translate: 0 0; }
-}
-@keyframes splash-letter-rise {
-  0%, 17%, 100% { opacity: 0; translate: 0 90px; }
-  33%, 65% { opacity: 1; translate: 0 78px; }
-  82% { opacity: 0; translate: 0 90px; }
-}
+@keyframes splash-dim { to { opacity: 0.55; } }
+@keyframes splash-blur-in { from { opacity: 0; filter: blur(14px); transform: scale(0.97); } }
+@keyframes splash-fade { from { opacity: 0; } }
+@keyframes splash-grow { from { width: 0; } to { width: 100%; } }
+@keyframes splash-still-grow { from { transform: scale(0.56); } }
 @keyframes splash-exit { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .splash-c, .splash-o, .entry-splash[data-exiting="true"] { animation: none; }
-  .splash-h, .splash-u { display: none; }
+  .splash-rock, .splash-mark, .splash-bar, .splash-bar > i, .entry-splash[data-exiting="true"], .entry-splash[data-still="true"] .splash-still { animation: none; }
+  .splash-rock { opacity: 0.55; }
+  .splash-bar > i { width: 100%; }
 }
+.entry-splash:not([data-started]) :is(.splash-rock, .splash-mark, .splash-bar, .splash-bar > i, .splash-still) { animation-play-state: paused; }

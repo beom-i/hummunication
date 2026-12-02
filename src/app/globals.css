@@ -259,8 +259,6 @@
 @theme inline {
   --color-export-hero: var(--export-hero);
 }
-.entry-splash { --splash-scale: 1; }
-.splash-stage { transform: translate(-50%, -50%) scale(var(--splash-scale)); }
 .weekly-main { display: flex; height: 100svh; flex-direction: column; overflow-y: auto; scrollbar-gutter: stable both-edges; scroll-padding-block: 24px 100px; }
 .weekly-content { flex: 1; padding-bottom: 80px; }
 .weekly-footer { position: fixed; right: 0; bottom: 0; left: var(--weekly-sidebar-offset); height: auto; min-height: 80px; padding-block: 16px; }
