@@ -4,7 +4,9 @@ create table public.team_member (
   id uuid primary key default gen_random_uuid(),
   team text not null check (team in ('커뮤니케이션팀','기자팀')),
   name text not null check (char_length(name) between 1 and 50),
+  role text not null check (char_length(role) between 1 and 30),
   email text not null check (char_length(email) between 3 and 254),
+  duties text not null default '' check (char_length(duties) <= 200),
   photo_path text check (photo_path ~ '^[0-9a-f-]{36}\.(png|jpg|webp)$'),
   created_at timestamptz not null default now()
 );
