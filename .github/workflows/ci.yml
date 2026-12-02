@@ -28,5 +28,6 @@ jobs:
       - run: pnpm test:weekly
       - run: pnpm test:photos
       - run: pnpm test:content
+      - run: pnpm test:calendar
       - run: node tests/reports.mjs
       - run: pnpm build

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { addMonths, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameMonth, startOfMonth, startOfWeek } from "date-fns";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { reportServerError } from "@/features/auth/utils/report-server-error";
 import { failure, type Result } from "@/lib/result";
@@ -46,6 +46,7 @@ export function TeamCalendar() {
   const [selected, setSelected] = useState(() => format(new Date(), "yyyy-MM-dd"));
   const [work, setWork] = useState<{ month: string; result: Result<CalendarEvent[]> } | null>(null);
   const key = format(month, "yyyy-MM");
+  const [reload, setReload] = useState(0);
   useEffect(() => {
     let cancelled = false;
     void fetchWorkEvents(key).then(result => {
@@ -54,7 +55,7 @@ export function TeamCalendar() {
       setWork({ month: key, result });
     });
     return () => { cancelled = true; };
-  }, [key]);
+  }, [key, reload]);
 
   const loaded = work?.month === key ? work.result : null;
   const events = useMemo(() => [...birthdayEvents(members, key), ...(loaded?.ok ? loaded.data : [])].sort(byTime), [members, key, loaded]);
@@ -72,6 +73,7 @@ export function TeamCalendar() {
         <p className="min-w-[96px] text-center text-sm font-bold tabular-nums" aria-live="polite">{format(month, "yyyy년 M월")}</p>
         <Button variant="ghost" size="icon-sm" className="hover:bg-card/10" aria-label="다음 달" onClick={() => go(addMonths(month, 1))}><ChevronRight /></Button>
         <Button variant="ghost" size="sm" className="px-3 hover:bg-card/10" disabled={isSameMonth(month, new Date())} onClick={() => go(new Date())}>오늘</Button>
+        <Button variant="ghost" size="icon-sm" className="hover:bg-card/10" aria-label="새로고침" disabled={!loaded} onClick={() => { setWork(null); setReload(count => count + 1); }}><RotateCw className={loaded ? "" : "animate-spin motion-reduce:animate-none"} /></Button>
       </div>
     </div>
     {loaded && !loaded.ok && <p className="mt-2 text-sm text-destructive">{loaded.error.message}</p>}
