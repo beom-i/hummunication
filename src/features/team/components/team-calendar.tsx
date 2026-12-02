@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { addMonths, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameMonth, startOfMonth, startOfWeek } from "date-fns";
-import { CalendarDays, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { reportServerError } from "@/features/auth/utils/report-server-error";
 import { failure, type Result } from "@/lib/result";
@@ -65,8 +66,8 @@ export function TeamCalendar() {
   const go = (next: Date) => { setMonth(startOfMonth(next)); setSelected(format(isSameMonth(next, new Date()) ? new Date() : startOfMonth(next), "yyyy-MM-dd")); };
 
   return <main className="min-w-0 flex-1 px-[51px] pt-20 pb-12 max-md:px-6"><section aria-labelledby="team-calendar-heading" className="home-heading-motion w-full max-w-[1076px]">
-    <div className="flex h-9 items-center gap-2">
-      <CalendarDays className="size-6" aria-hidden="true" />
+    <div className="flex h-9 items-center gap-1">
+      <Image src="/images/home/nav-calendar.png" alt="" width={36} height={36} />
       <h1 id="team-calendar-heading" className="text-xl leading-[normal] font-extrabold tracking-[-1.2px]">일정</h1>
       <div className="ml-auto flex items-center gap-1">
         <Button variant="ghost" size="icon-sm" className="hover:bg-card/10" aria-label="이전 달" onClick={() => go(addMonths(month, -1))}><ChevronLeft /></Button>

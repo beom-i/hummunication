@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { CalendarDays } from "lucide-react";
 import { ProfileMenu, type WorkspaceProfile } from "./profile-menu";
 import "./sidebar-motion.css";
 import {
@@ -13,7 +12,7 @@ import {
 const asset = "/images/home/";
 
 // nav-lineup is the home 강단 라인업 card rock, cropped to the same 75% padded square as the other icons.
-function NavigationIcon({ name }: { name: "home" | "lineup" | "team" }) {
+function NavigationIcon({ name }: { name: "home" | "lineup" | "team" | "calendar" }) {
   const size = name === "lineup" ? 256 : 1254;
   return (
     <span className="relative block size-4 shrink-0 overflow-hidden">
@@ -89,7 +88,7 @@ export function AppSidebar({ active = "home", onHome, onLineup, onTeam, onCalend
             <SidebarMenuItem>
               <SidebarMenuButton isActive={active === "calendar"} onClick={() => navigate(onCalendar)} tooltip="일정" aria-label="일정"
                 className="rounded-lg font-bold">
-                <CalendarDays className="size-4 shrink-0" aria-hidden="true" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">일정</span>
+                <NavigationIcon name="calendar" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">일정</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
