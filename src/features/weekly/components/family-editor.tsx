@@ -45,7 +45,7 @@ function FamilyFields({ index }: { index: number }) {
     </Field>
     <Divider>순장 답변</Divider>
     <div className="rounded-2xl bg-card">
-      <div className="mb-2 flex items-center gap-2"><FieldLabel required htmlFor="family-leader-name" className="shrink-0 gap-1"><span className="flex h-[22px] items-center rounded-full bg-primary px-2 text-xs font-bold whitespace-nowrap text-home-brand">순장</span></FieldLabel><Input id="family-leader-name" aria-required="true" variant="filled" className="answer-name h-8 font-bold" aria-label="순장 이름" placeholder="순장 이름" {...register(`families.${index}.leader_name`)} aria-invalid={!!groupErrors?.leader_name} /></div>
+      <div className="mb-2 flex items-center gap-2"><FieldLabel required htmlFor="family-leader-name" className="shrink-0 gap-1"><span className="flex h-[22px] items-center rounded-full bg-primary px-2 text-xs font-bold whitespace-nowrap text-home-brand">순장</span></FieldLabel><Input id="family-leader-name" aria-required="true" variant="filled" className="answer-name h-8 font-bold" aria-label="순장 이름" placeholder="순장 이름 (성 빼고)" {...register(`families.${index}.leader_name`)} aria-invalid={!!groupErrors?.leader_name} /></div>
       <Textarea variant="filled" className="min-h-[68px] border-0 px-[14px] py-3 text-sm leading-[1.55] md:text-sm" aria-label="순장 답변" placeholder="순장 답변을 입력해 주세요" {...register(`families.${index}.leader_answer`)} />
     </div>
     <Divider>순원 답변</Divider>

@@ -54,9 +54,8 @@ export function TeamCalendar({ members }: { members: Member[] | null }) {
   const go = (next: Date) => { setMonth(startOfMonth(next)); setSelected(format(isSameMonth(next, new Date()) ? new Date() : startOfMonth(next), "yyyy-MM-dd")); };
 
   return <section aria-labelledby="team-calendar-heading" className="home-heading-motion mt-10">
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex items-center gap-2">
       <h2 id="team-calendar-heading" className="text-lg font-extrabold tracking-[-0.54px]">일정</h2>
-      <span className="text-xs text-muted-foreground">커뮤 캘린더에서 읽어 와요 · 여기서는 수정할 수 없어요</span>
       <div className="ml-auto flex items-center gap-1">
         <Button variant="ghost" size="icon-sm" className="hover:bg-card/10" aria-label="이전 달" onClick={() => go(addMonths(month, -1))}><ChevronLeft /></Button>
         <p className="min-w-[96px] text-center text-sm font-bold tabular-nums" aria-live="polite">{format(month, "yyyy년 M월")}</p>
@@ -65,7 +64,7 @@ export function TeamCalendar({ members }: { members: Member[] | null }) {
       </div>
     </div>
     {loaded && !loaded.ok && <p className="mt-2 text-sm text-destructive">{loaded.error.message}</p>}
-    {loaded?.ok && <p className="mt-1 text-xs text-muted-foreground">업무 일정은 지금 예시예요. 캘린더 주소를 연결하면 실제 일정으로 바뀌어요.</p>}
+    <p className="mt-1 text-xs text-muted-foreground">커뮤 캘린더에서 읽어 와요. 여기서는 수정할 수 없어요. 업무 일정은 지금 예시예요.</p>
     <div className="mt-[18px] grid gap-[18px] lg:grid-cols-[minmax(0,1fr)_260px]">
       <div className="overflow-hidden rounded-[10px] border border-bulletin-border" aria-busy={!loaded}>
         <div className="grid grid-cols-7 border-b border-bulletin-border text-center text-xs text-muted-foreground">
