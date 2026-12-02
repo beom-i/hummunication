@@ -16,6 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { reportServerError } from "@/features/auth/utils/report-server-error";
 import { WorkIntro } from "@/features/workspace/components/work-intro";
+import { useLeaveGuard } from "@/features/workspace/components/workspace-shell";
 import { useSidebar } from "@/components/ui/sidebar";
 import { bulletinHref } from "@/features/bulletins/utils/format";
 import { allowBulletinEdit, canEditBulletin, endBulletinEdit } from "@/features/bulletins/utils/edit-session";
@@ -48,7 +49,16 @@ export function WeeklyWorkspace() {
   const { step, view } = weeklyLocation(search);
   const { navigate, loading, loadingTarget } = useWeeklyTransition(main, editingId, pending);
   const methods = useForm<WeeklyFormData>({ resolver: zodResolver(weeklySchema), defaultValues: { ...weeklyDefaultValues, date: "", sermon: { ...weeklyDefaultValues.sermon, date: "" } }, mode: "onTouched" });
-  const { reset, setError, clearErrors, getValues, trigger, formState: { errors } } = methods;
+  const { reset, setError, clearErrors, getValues, trigger, formState: { errors, isDirty } } = methods;
+  const { setUnsaved, leave } = useLeaveGuard();
+  // Saving and loading both reset() the form, so isDirty means edits since the last save.
+  useEffect(() => {
+    setUnsaved(isDirty);
+    if (!isDirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => { window.removeEventListener("beforeunload", warn); setUnsaved(false); };
+  }, [isDirty, setUnsaved]);
   const sections = useWatch({ control: methods.control, name: "sections" });
   const families = useWatch({ control: methods.control, name: "families" });
   const senders = useWatch({ control: methods.control, name: "senders" }) ?? [];
@@ -172,7 +182,7 @@ export function WeeklyWorkspace() {
     if (screen) navigate(2, screen[1]); else navigate(2);
   };
   const back = () => {
-    if (step === 1) router.push(editingId ? bulletinHref(editingId) : "/home");
+    if (step === 1) leave(() => router.push(editingId ? bulletinHref(editingId) : "/home"));
     else if (step === 3) contentBefore(3);
     else if (view === "options") navigate(1);
     else if (view === "sermon") navigate(2);
