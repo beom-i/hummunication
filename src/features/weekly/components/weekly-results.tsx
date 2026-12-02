@@ -17,7 +17,7 @@ import { WeeklyStepSkeleton } from "./weekly-skeleton";
 import { SenderCard } from "../templates/sender-card";
 import { useCardPages } from "@/features/weekly/templates/card-pages";
 
-// Artifact ids are the download file names; two-digit numbers keep Finder order (sermon-02 before sermon-10).
+// Artifact ids name the downloaded files (see cardFileName); two-digit numbers keep Finder order (sermon-02 before sermon-10).
 const two = (value: number) => String(value).padStart(2, "0");
 type Artifact = { id: string; category: string; label: string; page: string; element: React.ReactNode };
 

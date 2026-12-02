@@ -1,5 +1,8 @@
 // ZIP's stored method keeps browser-generated PNG/JPG files without recompressing them.
-export function storedZip(files: { name: string; data: Uint8Array }[]): Uint8Array {
+// Entries carry the download time (local, 2-second DOS resolution); ZIP's zero date reads as 1980.
+export function storedZip(files: { name: string; data: Uint8Array }[], modified = new Date()): Uint8Array {
+  const dosTime = (modified.getHours() << 11) | (modified.getMinutes() << 5) | (modified.getSeconds() >> 1);
+  const dosDate = ((modified.getFullYear() - 1980) << 9) | ((modified.getMonth() + 1) << 5) | modified.getDate();
   const chunks: Uint8Array[] = [];
   const directory: Uint8Array[] = [];
   let offset = 0;
@@ -16,7 +19,8 @@ export function storedZip(files: { name: string; data: Uint8Array }[]): Uint8Arr
     view.setUint32(0, 0x04034b50, true);
     view.setUint16(4, 20, true);
     view.setUint16(6, 0x0800, true);
-    view.setUint16(12, 0x21, true);
+    view.setUint16(10, dosTime, true);
+    view.setUint16(12, dosDate, true);
     view.setUint32(14, crc, true);
     view.setUint32(18, file.data.length, true);
     view.setUint32(22, file.data.length, true);
@@ -29,7 +33,8 @@ export function storedZip(files: { name: string; data: Uint8Array }[]): Uint8Arr
     central.setUint16(4, 20, true);
     central.setUint16(6, 20, true);
     central.setUint16(8, 0x0800, true);
-    central.setUint16(14, 0x21, true);
+    central.setUint16(12, dosTime, true);
+    central.setUint16(14, dosDate, true);
     central.setUint32(16, crc, true);
     central.setUint32(20, file.data.length, true);
     central.setUint32(24, file.data.length, true);

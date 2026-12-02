@@ -2,6 +2,13 @@ import { preparePhoto } from "@/features/files/utils/photo-optimization";
 import { storedZip } from "@/lib/stored-zip";
 import { getFontEmbedCSS, toCanvas } from "html-to-image";
 
+// Finder order: 01 thumbnail, 02 cover, 03 sermon, 04 family (00 = shared cover), 05 sender.
+const filePrefixes = [["bulletin-thumbnail", "01"], ["bulletin-cover", "02"], ["sermon-", "03"], ["family-", "04"], ["sender-", "05"]];
+export function cardFileName(id: string, format: "png" | "jpeg") {
+  const prefix = filePrefixes.find(([start]) => id.startsWith(start))?.[1];
+  return `${prefix} ${id === "family-cover" ? "family-00" : id}.${format === "jpeg" ? "jpg" : "png"}`;
+}
+
 function canvasBytes(canvas: HTMLCanvasElement, format: "png" | "jpeg") {
   const binary = atob(canvas.toDataURL(`image/${format}`, 0.95).split(",")[1]);
   return Uint8Array.from(binary, character => character.charCodeAt(0));
@@ -26,7 +33,7 @@ export async function exportCards(ids: string[], format: "png" | "jpeg", zip: bo
     }));
     const width = Number(sheet.dataset.exportWidth), height = Number(sheet.dataset.exportHeight);
     const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: 1, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
-    files.push({ name: `${id}.${format === "jpeg" ? "jpg" : "png"}`, data: canvasBytes(canvas, format) });
+    files.push({ name: cardFileName(id, format), data: canvasBytes(canvas, format) });
   }
   const data = zip ? storedZip(files) : files[0].data;
   const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: zip ? "application/zip" : `image/${format}` }));
