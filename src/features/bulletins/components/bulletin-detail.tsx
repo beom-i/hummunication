@@ -53,7 +53,7 @@ function SavedBulletinView({ record }: { record: WeeklyRecord }) {
   return <FormProvider {...methods}><SermonPagesProvider><CardPagesProvider>
     <main className="weekly-main min-w-0 flex-1 px-6 pt-16 pb-[100px] max-sm:px-4" style={{ "--weekly-sidebar-offset": sidebarOffset(isMobile, state) } as React.CSSProperties}>
       <header className="mx-auto w-full max-w-[1200px]">
-        <Button asChild variant="ghost" className="mb-6 -ml-3"><Link href="/home"><ArrowLeft className="size-4" />홈으로</Link></Button>
+        <Button asChild variant="ghost" className="mb-6 -ml-3"><Link href="/home"><ArrowLeft className="size-4" />대시보드로</Link></Button>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div><p className="mb-2 flex items-center gap-2 text-sm text-secondary-foreground"><LockKeyhole className="size-4" />보기 모드</p><h1 className="text-3xl font-extrabold tracking-tight max-sm:text-2xl">{bulletinTitle(record.id)}</h1><p className="mt-2 text-sm text-muted-foreground">{record.id.replaceAll("-", ". ")}. 발행{` · ${new Date(record.updatedAt).toLocaleString("ko-KR")} 저장`}</p></div>
           <div className="flex gap-2"><Button variant="outline" onClick={() => setDeleting(true)}><Trash2 className="size-4" />삭제</Button><Button onClick={() => { reset(editPasswordDefaults); setUnlocking(true); }} className="gap-2 rounded-xl px-5"><Pencil className="size-4" />수정</Button></div>
@@ -102,6 +102,6 @@ export function BulletinDetail() {
     return () => { cancelled = true; };
   }, [date]);
   if (!loaded || loaded.date !== date) return <BulletinDetailSkeleton />;
-  if (!loaded.record) return <main className="flex min-h-svh flex-1 flex-col items-center justify-center gap-5 px-6 text-center"><h1 className="text-xl font-bold">{loaded.error ?? "주보를 찾을 수 없어요"}</h1><p className="text-sm text-muted-foreground">주보 발행일을 확인하고 다시 시도해 주세요.</p><Button onClick={() => window.location.reload()}>다시 시도</Button><Button asChild variant="outline"><Link href="/home">홈으로</Link></Button></main>;
+  if (!loaded.record) return <main className="flex min-h-svh flex-1 flex-col items-center justify-center gap-5 px-6 text-center"><h1 className="text-xl font-bold">{loaded.error ?? "주보를 찾을 수 없어요"}</h1><p className="text-sm text-muted-foreground">주보 발행일을 확인하고 다시 시도해 주세요.</p><Button onClick={() => window.location.reload()}>다시 시도</Button><Button asChild variant="outline"><Link href="/home">대시보드로</Link></Button></main>;
   return <SavedBulletinView key={`${loaded.record.id}-${loaded.record.updatedAt}`} record={loaded.record} />;
 }

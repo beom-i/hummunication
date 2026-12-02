@@ -25,7 +25,7 @@ export async function verifyWorkspaceStartup(page, origin) {
     await page.click('button[aria-label="강단 라인업 자동화 시작하기"]');
     await page.waitForFunction(() => location.pathname === "/weekly" && !document.querySelector("[data-weekly-intro]"), undefined, { timeout: 60000 });
     assert.equal(await page.evaluate(() => window.__startupSplashes), 1, "Page navigation must not replay the app startup splash");
-    await page.click('button[aria-label="홈"]');
+    await page.click('button[aria-label="커뮤 대시보드"]');
     await page.waitForFunction(() => location.pathname === "/home");
     assert.equal(await page.evaluate(() => window.__startupSplashes), 1, "Returning home must not replay startup");
     await page.goto(new URL("/weekly?step=1", origin).href, { timeout: 60000 });

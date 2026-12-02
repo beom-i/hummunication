@@ -64,9 +64,9 @@ export function AppSidebar({ active = "home", onHome, onLineup, onTeam, onCalend
           <SidebarGroupLabel className="whitespace-nowrap group-data-[collapsible=icon]:mt-0">워크스페이스</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton isActive={active === "home"} onClick={() => { navigate(onHome); setOpen(true); }} tooltip="홈" aria-label="홈"
+              <SidebarMenuButton isActive={active === "home"} onClick={() => { navigate(onHome); setOpen(true); }} tooltip="커뮤 대시보드" aria-label="커뮤 대시보드"
                 className="rounded-lg font-bold">
-                <NavigationIcon name="home" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">홈</span>
+                <NavigationIcon name="home" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">커뮤 대시보드</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
