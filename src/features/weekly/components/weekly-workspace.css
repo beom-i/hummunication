@@ -123,8 +123,9 @@
   .weekly-workspace .weekly-heading { padding-top: 32px; }
 }
 @media (max-width: 767px) {
-  .progress-sidebar { position: relative; top: auto; right: auto; width: calc(100% - 40px); margin: 64px auto 0; order: -1; }
-  .weekly-workspace .weekly-heading { padding-top: 32px; }
+  /* Phones show only the 1·2·3 dots; the step card took most of the first screen. */
+  .progress-sidebar { display: none; }
+  .weekly-workspace .weekly-heading { padding-top: 64px; }
   .weekly-sermon-layout, .weekly-workspace .weekly-centered { width: calc(100% - 40px); margin-inline: 20px; }
   .weekly-preview-panel { padding: 16px; }
   .sermon-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
