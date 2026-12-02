@@ -14,6 +14,9 @@ function canvasBytes(canvas: HTMLCanvasElement, format: "png" | "jpeg") {
   return Uint8Array.from(binary, character => character.charCodeAt(0));
 }
 
+// 4x (2880×3600) for sharp text in feeds and on phones; no file-size cap by request.
+const exportScale = 4;
+
 export async function exportCards(ids: string[], format: "png" | "jpeg", zip: boolean, date: string) {
   await document.fonts.ready;
   const html = document.querySelector<HTMLElement>("[data-export-html]");
@@ -32,7 +35,7 @@ export async function exportCards(ids: string[], format: "png" | "jpeg", zip: bo
       if (quality === 0.85 || quality === 0.65) image.setAttribute("href", (await preparePhoto(source, quality)).source);
     }));
     const width = Number(sheet.dataset.exportWidth), height = Number(sheet.dataset.exportHeight);
-    const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: 1, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
+    const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: exportScale, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
     files.push({ name: cardFileName(id, format), data: canvasBytes(canvas, format) });
   }
   const data = zip ? storedZip(files) : files[0].data;
