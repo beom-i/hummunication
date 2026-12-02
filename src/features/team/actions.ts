@@ -9,7 +9,7 @@ const bucket = "team-photos";
 
 export async function loadMembers(): Promise<Result<Member[]>> {
   return withUser(async db => {
-    const { data, error } = await db.from("team_member").select("id,team,name,role,email,duties,photo_path").order("created_at").order("id");
+    const { data, error } = await db.from("team_member").select("id,team,name,email,photo_path").order("created_at").order("id");
     if (error) return databaseFailure(error);
     const paths = data.flatMap(member => member.photo_path ?? []);
     const signed = paths.length ? await db.storage.from(bucket).createSignedUrls(paths, 3600) : { data: [], error: null };
