@@ -18,6 +18,7 @@ import { setFormErrors } from "@/lib/form-errors";
 import { failure, type Result } from "@/lib/result";
 import { deleteMember, loadMembers, saveMember } from "../actions";
 import { type Member, type MemberFormData, memberDefaultValues, memberSchema, teamNames } from "../schemas";
+import { TeamCalendar } from "./team-calendar";
 import "@/features/home/components/home-motion.css";
 
 function PhotoSlot({ photo, name, children }: { photo: string | null; name: string; children?: React.ReactNode }) {
@@ -131,6 +132,7 @@ export function TeamMembers() {
           <Button variant="ghost" size="sm" className="ml-auto px-3 tracking-[-0.84px] hover:bg-card/10" disabled={!members} onClick={() => edit("new")}><Plus />추가하기</Button>
         </div>
         {loadError && <p className="mt-5 text-sm text-destructive">{loadError}</p>}
+        <TeamCalendar members={members} />
         {!loadError && teamNames.map(team => {
           const teamMembers = members?.filter(member => member.team === team) ?? [];
           return <section key={team} aria-labelledby={`team-${team}`} className="home-heading-motion mt-10">
