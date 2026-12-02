@@ -24,6 +24,12 @@ const heading = [
   { name: "answer-74ab8.svg", x: 590.7, y: 88.42, width: 52.2998, height: 48.5641 },
 ];
 
+// "사랑" → "사랑순"; names already ending in 순 stay as typed.
+function groupTitle(name: string) {
+  const trimmed = name.trim();
+  return !trimmed || trimmed.endsWith("순") ? trimmed : `${trimmed}순`;
+}
+
 export function FamilyCard({ index, groupIndex = 0 }: { index: number; groupIndex?: number }) {
   const { control } = useFormContext<WeeklyFormData>();
   const group = useWatch({ control, name: `families.${groupIndex}` }) ?? newFamily();
@@ -45,7 +51,7 @@ export function FamilyCard({ index, groupIndex = 0 }: { index: number; groupInde
     content = <>
       <TemplateTexture name="family-v2/photo-paper.jpg" className="family-photo-texture" width={1371} height={914} nativeWidth={2070} nativeHeight={1380} />
       <TemplateAsset name="family-v2/photo-brackets.svg" x={79} y={537.744} width={561.127} height={161.64} />
-      <p className="family-photo-group" data-fit-width data-fit-text>{group.name}</p>
+      <p className="family-photo-group" data-fit-width data-fit-text>{groupTitle(group.name)}</p>
       <TemplateAsset name="family-v2/photo-title-1.svg" x={205.9266} y={137} width={308.423} height={115.377} />
       <TemplateAsset name="family-v2/photo-title-2.svg" x={50} y={283.0474} width={619.783} height={117.953} />
       <TemplateAsset name="family-v2/photo-welcome.png" x={45} y={53} width={111} height={17} />
