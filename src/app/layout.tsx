@@ -18,8 +18,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description = "커뮤팀 자동화 툴. 설교와 새가족, 파송자 내용을 넣으면 주보 카드뉴스를 만들어 드려요.";
+
 export const metadata: Metadata = {
   title: "hummunication",
+  description,
+  openGraph: { title: "HUMMUNICATION", description, siteName: "HUMMUNICATION", locale: "ko_KR", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
