@@ -212,6 +212,7 @@ export type Database = {
       }
       team_member: {
         Row: {
+          birthday: string | null
           created_at: string
           email: string
           id: string
@@ -220,6 +221,7 @@ export type Database = {
           team: string
         }
         Insert: {
+          birthday?: string | null
           created_at?: string
           email: string
           id?: string
@@ -228,6 +230,7 @@ export type Database = {
           team: string
         }
         Update: {
+          birthday?: string | null
           created_at?: string
           email?: string
           id?: string

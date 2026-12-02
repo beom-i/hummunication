@@ -9,14 +9,15 @@ const bucket = "team-photos";
 
 export async function loadMembers(): Promise<Result<Member[]>> {
   return withUser(async db => {
-    const { data, error } = await db.from("team_member").select("id,team,name,email,photo_path").order("created_at").order("id");
+    const { data, error } = await db.from("team_member").select("id,team,name,email,birthday,photo_path").order("created_at").order("id");
     if (error) return databaseFailure(error);
     const paths = data.flatMap(member => member.photo_path ?? []);
     const signed = paths.length ? await db.storage.from(bucket).createSignedUrls(paths, 3600) : { data: [], error: null };
     if (signed.error) return databaseFailure(signed.error);
     const urls = new Map(signed.data.map(file => [file.path, file.signedUrl]));
-    return { ok: true, data: data.map(({ photo_path, team, ...member }) => ({
+    return { ok: true, data: data.map(({ photo_path, team, birthday, ...member }) => ({
       ...member,
+      birthday: birthday ?? "",
       team: teamNames.find(name => name === team) ?? teamNames[0],
       photo: photo_path ? urls.get(photo_path) ?? null : null,
     })) };
@@ -30,7 +31,7 @@ export async function saveMember(input: unknown): Promise<Result<null>> {
   const entries = Object.fromEntries([...form.data].filter(([, value]) => !(value instanceof File && value.size === 0)));
   const parsed = saveMemberSchema.safeParse(entries);
   if (!parsed.success) return invalidInput(parsed.error);
-  const { id, photo, ...values } = parsed.data;
+  const { id, photo, birthday, ...values } = parsed.data;
   return withUser(async db => {
     let photoPath: string | undefined;
     if (photo) {
@@ -40,7 +41,7 @@ export async function saveMember(input: unknown): Promise<Result<null>> {
       const uploaded = await db.storage.from(bucket).upload(photoPath, photo, { contentType: photo.type, upsert: false });
       if (uploaded.error) return databaseFailure(uploaded.error);
     }
-    const row = { ...values, ...(photoPath && { photo_path: photoPath }) };
+    const row = { ...values, birthday: birthday || null, ...(photoPath && { photo_path: photoPath }) };
     let oldPath: string | null = null;
     let error;
     if (id) {
