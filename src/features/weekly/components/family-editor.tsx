@@ -31,7 +31,7 @@ function FamilyFields({ index }: { index: number }) {
   return <section className="family-form flex w-full flex-col gap-4" aria-label="새가족 순 편집">
     <div className="family-form-card flex flex-col gap-6">
     <Field className="gap-3">
-      <FieldLabel required htmlFor="family-name" className="text-lg font-bold">순 이름</FieldLabel>
+      <FieldLabel required htmlFor="family-name" className="text-lg font-bold">순 이름<span className="font-normal text-muted-foreground">(00 순)</span></FieldLabel>
       <Input aria-required="true" id="family-name" variant="filled" className="h-[41px] rounded-2xl text-lg" placeholder="순 이름을 입력해 주세요" {...register(`families.${index}.name`)} aria-invalid={!!groupErrors?.name} />
     </Field>
     <Field className="gap-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
