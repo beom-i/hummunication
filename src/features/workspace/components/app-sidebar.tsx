@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CalendarDays } from "lucide-react";
 import { ProfileMenu, type WorkspaceProfile } from "./profile-menu";
 import "./sidebar-motion.css";
 import {
@@ -24,11 +25,12 @@ function NavigationIcon({ name }: { name: "home" | "lineup" | "team" }) {
   );
 }
 
-export function AppSidebar({ active = "home", onHome, onLineup, onTeam, profile }: {
-  active?: "home" | "weekly" | "team";
+export function AppSidebar({ active = "home", onHome, onLineup, onTeam, onCalendar, profile }: {
+  active?: "home" | "weekly" | "team" | "calendar";
   onHome: () => void;
   onLineup: () => void;
   onTeam: () => void;
+  onCalendar: () => void;
   profile: WorkspaceProfile;
 }) {
   const { state, toggleSidebar, setOpen, setOpenMobile, isMobile } = useSidebar();
@@ -82,6 +84,12 @@ export function AppSidebar({ active = "home", onHome, onLineup, onTeam, profile 
               <SidebarMenuButton isActive={active === "team"} onClick={() => navigate(onTeam)} tooltip="팀원" aria-label="팀원"
                 className="rounded-lg font-bold">
                 <NavigationIcon name="team" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">팀원</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton isActive={active === "calendar"} onClick={() => navigate(onCalendar)} tooltip="일정" aria-label="일정"
+                className="rounded-lg font-bold">
+                <CalendarDays className="size-4 shrink-0" aria-hidden="true" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">일정</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

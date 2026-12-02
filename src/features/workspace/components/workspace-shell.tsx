@@ -37,9 +37,10 @@ function WorkspaceContent({ children, profile }: { children: React.ReactNode; pr
   const { setOpen } = useSidebar();
   const weekly = pathname === "/weekly" || pathname === "/bulletins";
   const { entering } = useWorkspaceStartup();
-  let active: "home" | "weekly" | "team" = "home";
+  let active: "home" | "weekly" | "team" | "calendar" = "home";
   if (weekly) active = "weekly";
   else if (pathname === "/team") active = "team";
+  else if (pathname === "/calendar") active = "calendar";
   const [weeklyIntroStartedAt, setWeeklyIntroStartedAt] = useState<number | null>(null);
   const finishWeeklyIntro = useCallback(() => setWeeklyIntroStartedAt(null), []);
   const startWeekly = useCallback(() => {
@@ -61,7 +62,7 @@ function WorkspaceContent({ children, profile }: { children: React.ReactNode; pr
   return <StartWeeklyContext.Provider value={startWeekly}><LeaveGuardContext.Provider value={leaveGuard}>
     <div className="home-scene flex min-h-svh w-full" data-view={weekly ? "weekly" : "home"} data-entering={entering}>
       <div className="contents" inert={entering || weeklyIntroStartedAt !== null}>
-        <AppSidebar profile={profile} active={active} onHome={() => leaveGuard.leave(() => router.push("/home"))} onLineup={() => { if (!weekly) startWeekly(); }} onTeam={() => leaveGuard.leave(() => router.push("/team"))} />
+        <AppSidebar profile={profile} active={active} onHome={() => leaveGuard.leave(() => router.push("/home"))} onLineup={() => { if (!weekly) startWeekly(); }} onTeam={() => leaveGuard.leave(() => router.push("/team"))} onCalendar={() => leaveGuard.leave(() => router.push("/calendar"))} />
         <SidebarTrigger aria-label="메뉴 열기" className="fixed top-4 left-4 z-20 bg-background md:hidden" />
         {children}
       </div>

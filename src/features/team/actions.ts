@@ -4,7 +4,8 @@ import { withUser } from "@/lib/supabase/with-user";
 import { databaseFailure, failure, invalidInput, type Result } from "@/lib/result";
 import { imageExtension } from "@/features/files/utils/image-type";
 import { saveMemberSchema, teamNames, type Member } from "./schemas";
-import { calendarMonthPattern, mockWorkEvents, type CalendarEvent } from "./calendar";
+import { calendarMonthPattern, type CalendarEvent } from "./calendar";
+import { icalMonthEvents } from "./ical-events";
 
 const bucket = "team-photos";
 
@@ -74,9 +75,15 @@ export async function deleteMember(input: unknown): Promise<Result<null>> {
   });
 }
 
-// Work events for one yyyy-MM month. Mock data for now; the team calendar's private iCal feed replaces it.
+// Work events for one yyyy-MM month, read fresh from the team Google Calendar's private iCal address (server-only env).
 export async function loadWorkEvents(input: unknown): Promise<Result<CalendarEvent[]>> {
   const month = z.string().regex(calendarMonthPattern).safeParse(input);
   if (!month.success) return invalidInput(month.error);
-  return withUser(async () => ({ ok: true, data: mockWorkEvents(month.data) }));
+  return withUser(async () => {
+    const url = process.env.GOOGLE_CALENDAR_ICS_URL;
+    if (!url) return failure("INTERNAL_ERROR", "캘린더 주소가 설정되지 않았어요. 관리자에게 알려 주세요");
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) return failure("INTERNAL_ERROR", "구글 캘린더를 불러오지 못했어요. 잠시 후 다시 시도해 주세요");
+    return { ok: true, data: icalMonthEvents(await response.text(), month.data) };
+  });
 }
