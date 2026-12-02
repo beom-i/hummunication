@@ -11,11 +11,13 @@ import {
 
 const asset = "/images/home/";
 
-function NavigationIcon({ name }: { name: "home" | "card-news" | "team" }) {
+// nav-lineup is the home 강단 라인업 card rock, cropped to the same 75% padded square as the other icons.
+function NavigationIcon({ name }: { name: "home" | "lineup" | "team" }) {
+  const size = name === "lineup" ? 256 : 1254;
   return (
-    <span className={`relative block size-4 shrink-0 overflow-hidden ${name === "card-news" ? "p-px" : ""}`}>
+    <span className="relative block size-4 shrink-0 overflow-hidden">
       <span className="relative block size-full overflow-hidden">
-        <Image src={`${asset}nav-${name}.png`} alt="" width={1254} height={1254} sizes="22px"
+        <Image src={`${asset}nav-${name}.png`} alt="" width={size} height={size} sizes="22px"
           className="absolute -left-1/6 -top-1/6 size-[133.33%] max-w-none" />
       </span>
     </span>
@@ -68,7 +70,7 @@ export function AppSidebar({ active = "home", onHome, onLineup, onTeam, profile 
             <SidebarMenuItem>
               <SidebarMenuButton isActive={active === "weekly"} onClick={() => navigate(onLineup)} tooltip="강단 라인업 자동화" aria-label="강단 라인업 자동화"
                 className="rounded-lg font-bold">
-                <NavigationIcon name="card-news" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">강단 라인업 자동화</span>
+                <NavigationIcon name="lineup" /><span className="shrink-0 whitespace-nowrap transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">강단 라인업 자동화</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
