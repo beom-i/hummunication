@@ -4,6 +4,7 @@ import { withUser } from "@/lib/supabase/with-user";
 import { databaseFailure, failure, invalidInput, type Result } from "@/lib/result";
 import { imageExtension } from "@/features/files/utils/image-type";
 import { saveMemberSchema, teamNames, type Member } from "./schemas";
+import { calendarMonthPattern, mockWorkEvents, type CalendarEvent } from "./calendar";
 
 const bucket = "team-photos";
 
@@ -71,4 +72,11 @@ export async function deleteMember(input: unknown): Promise<Result<null>> {
     if (data[0].photo_path) await db.storage.from(bucket).remove([data[0].photo_path]);
     return { ok: true, data: null };
   });
+}
+
+// Work events for one yyyy-MM month. Mock data for now; the team calendar's private iCal feed replaces it.
+export async function loadWorkEvents(input: unknown): Promise<Result<CalendarEvent[]>> {
+  const month = z.string().regex(calendarMonthPattern).safeParse(input);
+  if (!month.success) return invalidInput(month.error);
+  return withUser(async () => ({ ok: true, data: mockWorkEvents(month.data) }));
 }
