@@ -208,7 +208,7 @@ export function WeeklyWorkspace() {
 
   if (readyFor !== editingId) return <WeeklyLoadingScreen step={step} view={view} />;
 
-  if (errors.root?.type === "load") return <main className="flex min-h-svh flex-1 flex-col items-center justify-center gap-4 px-6"><FieldError errors={[errors.root]} /><Button onClick={() => window.location.reload()}>다시 시도</Button><Button asChild variant="outline"><Link href="/home">홈으로</Link></Button></main>;
+  if (errors.root?.type === "load") return <main className="flex min-h-svh flex-1 flex-col items-center justify-center gap-4 px-6"><FieldError errors={[errors.root]} /><Button onClick={() => window.location.reload()}>다시 시도</Button><Button asChild variant="outline"><Link href="/home">대시보드로</Link></Button></main>;
 
   return (
     <FormProvider {...methods}>

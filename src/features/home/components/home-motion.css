@@ -13,6 +13,43 @@
   from { opacity: 0; scale: 0.94; }
   to { opacity: 1; scale: 1; }
 }
+/* Press spring: shrink fast on press, bounce back on release. */
+.press-spring { transition: transform 420ms cubic-bezier(0.34, 1.7, 0.5, 1), background-color 180ms, color 180ms; }
+.press-spring:active { transform: scale(0.965); transition-duration: 80ms; }
+.press-spring-sm:active { transform: scale(0.93); }
+.lineup-card, .lineup-go { transition: transform 450ms cubic-bezier(0.34, 1.7, 0.5, 1), background-color 200ms; }
+.lineup-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+@media (hover: hover) {
+  .lineup-card:hover { transform: scale(0.982); }
+  .lineup-card:hover .lineup-go { transform: scale(0.88); background-color: color-mix(in srgb, var(--hero-action), white 14%); }
+}
+.lineup-card:active { transform: scale(0.965); transition-duration: 80ms; }
+.lineup-card:active .lineup-go { transform: scale(0.8); transition-duration: 80ms; }
+
+/* Month ring: fills 0 → published share while the count climbs and the weeks slide in. */
+.month-ring-fill { stroke-dasharray: var(--c); stroke-dashoffset: var(--c); animation: month-ring-fill 1.4s 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes month-ring-fill { to { stroke-dashoffset: var(--o); } }
+@property --month-count { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.month-ring-count { counter-reset: month-count var(--month-count); animation: month-ring-count 1.4s 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.month-ring-count::before { content: counter(month-count); }
+@keyframes month-ring-count { to { --month-count: var(--n); } }
+.month-row { opacity: 0; animation: month-row-in 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(450ms + var(--i) * 150ms); }
+@keyframes month-row-in {
+  from { opacity: 0; translate: 8px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-heading-motion, .home-hero-motion, .home-hero-light { animation: none; }
+  .press-spring, .press-spring:active, .lineup-card, .lineup-card:hover, .lineup-card:active, .lineup-go { transition: none; transform: none; }
+  .month-ring-fill { animation: none; stroke-dashoffset: var(--o); }
+  .month-ring-count { animation: none; --month-count: var(--n); }
+  .month-row { animation: none; opacity: 1; }
 }
+
+/* Login: the mark, title and form rise in one after another. */
+.login-rise > * { animation: login-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.login-rise > :nth-child(2) { animation-delay: 60ms; }
+.login-rise > :nth-child(3) { animation-delay: 120ms; }
+@keyframes login-up { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .login-rise > * { animation: none; } }
