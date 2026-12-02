@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { addMonths, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameMonth, startOfMonth, startOfWeek } from "date-fns";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { reportServerError } from "@/features/auth/utils/report-server-error";
 import { failure, type Result } from "@/lib/result";
-import { loadWorkEvents } from "../actions";
+import { loadMembers, loadWorkEvents } from "../actions";
 import { birthdayEvents, type CalendarEvent } from "../calendar";
 import type { Member } from "../schemas";
 
@@ -31,7 +31,17 @@ function EventChip({ event }: { event: CalendarEvent }) {
   return <span className={`block truncate rounded px-1.5 py-px text-[11px] leading-4 font-semibold ${tone}`}>{event.time && <span className="mr-1 font-normal opacity-70">{event.time}</span>}{event.title}</span>;
 }
 
-export function TeamCalendar({ members }: { members: Member[] | null }) {
+export function TeamCalendar() {
+  const [members, setMembers] = useState<Member[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    // Birthdays are extra: if the roster fails to load the calendar still shows work events.
+    void loadMembers().then(result => {
+      if (cancelled) return;
+      if (result.ok) setMembers(result.data); else reportServerError(result.error);
+    }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, []);
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => format(new Date(), "yyyy-MM-dd"));
   const [work, setWork] = useState<{ month: string; result: Result<CalendarEvent[]> } | null>(null);
@@ -47,15 +57,16 @@ export function TeamCalendar({ members }: { members: Member[] | null }) {
   }, [key]);
 
   const loaded = work?.month === key ? work.result : null;
-  const events = useMemo(() => [...birthdayEvents(members ?? [], key), ...(loaded?.ok ? loaded.data : [])].sort(byTime), [members, key, loaded]);
+  const events = useMemo(() => [...birthdayEvents(members, key), ...(loaded?.ok ? loaded.data : [])].sort(byTime), [members, key, loaded]);
   const days = eachDayOfInterval({ start: startOfWeek(month), end: endOfWeek(endOfMonth(month)) });
   const today = format(new Date(), "yyyy-MM-dd");
   const selectedEvents = events.filter(event => onDay(event, selected));
   const go = (next: Date) => { setMonth(startOfMonth(next)); setSelected(format(isSameMonth(next, new Date()) ? new Date() : startOfMonth(next), "yyyy-MM-dd")); };
 
-  return <section aria-labelledby="team-calendar-heading" className="home-heading-motion mt-10">
-    <div className="flex items-center gap-2">
-      <h2 id="team-calendar-heading" className="text-lg font-extrabold tracking-[-0.54px]">일정</h2>
+  return <main className="min-w-0 flex-1 px-[51px] pt-20 pb-12 max-md:px-6"><section aria-labelledby="team-calendar-heading" className="home-heading-motion w-full max-w-[1076px]">
+    <div className="flex h-9 items-center gap-2">
+      <CalendarDays className="size-6" aria-hidden="true" />
+      <h1 id="team-calendar-heading" className="text-xl leading-[normal] font-extrabold tracking-[-1.2px]">일정</h1>
       <div className="ml-auto flex items-center gap-1">
         <Button variant="ghost" size="icon-sm" className="hover:bg-card/10" aria-label="이전 달" onClick={() => go(addMonths(month, -1))}><ChevronLeft /></Button>
         <p className="min-w-[96px] text-center text-sm font-bold tabular-nums" aria-live="polite">{format(month, "yyyy년 M월")}</p>
@@ -64,7 +75,6 @@ export function TeamCalendar({ members }: { members: Member[] | null }) {
       </div>
     </div>
     {loaded && !loaded.ok && <p className="mt-2 text-sm text-destructive">{loaded.error.message}</p>}
-    <p className="mt-1 text-xs text-muted-foreground">커뮤 캘린더에서 읽어 와요. 여기서는 수정할 수 없어요. 업무 일정은 지금 예시예요.</p>
     <div className="mt-[18px] grid gap-[18px] lg:grid-cols-[minmax(0,1fr)_260px]">
       <div className="overflow-hidden rounded-[10px] border border-bulletin-border" aria-busy={!loaded}>
         <div className="grid grid-cols-7 border-b border-bulletin-border text-center text-xs text-muted-foreground">
@@ -98,5 +108,5 @@ export function TeamCalendar({ members }: { members: Member[] | null }) {
         </ul>
       </div>
     </div>
-  </section>;
+  </section></main>;
 }
