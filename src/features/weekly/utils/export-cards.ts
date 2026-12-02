@@ -14,6 +14,25 @@ function canvasBytes(canvas: HTMLCanvasElement, format: "png" | "jpeg") {
   return Uint8Array.from(binary, character => character.charCodeAt(0));
 }
 
+// Render at 3x for sharp text; a file over the cap (textured PNGs) is redrawn smaller until it fits.
+const exportScale = 3;
+const maxFileBytes = 1_900_000; // Finder counts 1MB as 1,000,000 bytes; stay visibly under "2 MB".
+function fittedBytes(canvas: HTMLCanvasElement, format: "png" | "jpeg") {
+  let data = canvasBytes(canvas, format);
+  let scale = 1;
+  while (data.length >= maxFileBytes && scale > 1 / exportScale) {
+    scale = Math.max(1 / exportScale, scale * Math.sqrt(maxFileBytes / data.length) * 0.95);
+    const smaller = document.createElement("canvas");
+    smaller.width = Math.round(canvas.width * scale);
+    smaller.height = Math.round(canvas.height * scale);
+    const context = smaller.getContext("2d")!;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(canvas, 0, 0, smaller.width, smaller.height);
+    data = canvasBytes(smaller, format);
+  }
+  return data;
+}
+
 export async function exportCards(ids: string[], format: "png" | "jpeg", zip: boolean, date: string) {
   await document.fonts.ready;
   const html = document.querySelector<HTMLElement>("[data-export-html]");
@@ -32,8 +51,8 @@ export async function exportCards(ids: string[], format: "png" | "jpeg", zip: bo
       if (quality === 0.85 || quality === 0.65) image.setAttribute("href", (await preparePhoto(source, quality)).source);
     }));
     const width = Number(sheet.dataset.exportWidth), height = Number(sheet.dataset.exportHeight);
-    const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: 1, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
-    files.push({ name: cardFileName(id, format), data: canvasBytes(canvas, format) });
+    const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: exportScale, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
+    files.push({ name: cardFileName(id, format), data: fittedBytes(canvas, format) });
   }
   const data = zip ? storedZip(files) : files[0].data;
   const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: zip ? "application/zip" : `image/${format}` }));

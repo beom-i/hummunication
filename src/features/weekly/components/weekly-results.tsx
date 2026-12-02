@@ -51,7 +51,7 @@ export function WeeklyResults({ detail = false }: { detail?: boolean }) {
   }, [sections, families, senders, pages.length, month, cardPages.families, cardPages.senders]);
   const [filter, setFilter] = useState("전체");
   const [excluded, setExcluded] = useState<string[]>([]);
-  const [format, setFormat] = useState("png");
+  const [format, setFormat] = useState("jpeg");
   const [downloading, setDownloading] = useState(false);
   const selected = artifacts.filter((artifact) => !excluded.includes(artifact.id));
   const categories = ["전체", ...new Set(artifacts.map((artifact) => artifact.category))];
@@ -86,7 +86,7 @@ export function WeeklyResults({ detail = false }: { detail?: boolean }) {
     </div>
     <div className={`weekly-download-bar fixed ${detail ? "bottom-6" : "bottom-[96px]"} left-1/2 z-30 flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-full bg-primary py-2 pr-2 pl-7 text-primary-foreground shadow-xl max-sm:gap-2 max-sm:pl-4`}>
       <span className="min-w-[80px] shrink-0 text-base font-bold tracking-[-0.48px] tabular-nums" aria-live="polite">{selected.length}장 선택됨</span><span className="h-4 w-px bg-primary-foreground/20" />
-      <Select disabled={downloading} value={format} onValueChange={setFormat}><SelectTrigger aria-label="파일 형식" size="sm" className="w-auto gap-1 border-0 bg-transparent text-primary-foreground shadow-none"><SelectValue /><span className="text-muted-foreground max-sm:hidden">ㅣ 원본 크기</span></SelectTrigger><SelectContent position="popper" side="top" align="start" className="weekly-popover min-w-[110px] rounded-xl p-1"><SelectItem value="png">PNG</SelectItem><SelectItem value="jpeg">JPG</SelectItem></SelectContent></Select>
+      <Select disabled={downloading} value={format} onValueChange={setFormat}><SelectTrigger aria-label="파일 형식" size="sm" className="w-auto gap-1 border-0 bg-transparent text-primary-foreground shadow-none"><SelectValue /><span className="text-muted-foreground max-sm:hidden">ㅣ 원본 크기</span></SelectTrigger><SelectContent position="popper" side="top" align="start" className="weekly-popover min-w-[110px] rounded-xl p-1"><SelectItem value="jpeg">JPG</SelectItem><SelectItem value="png">PNG</SelectItem></SelectContent></Select>
       <Button loading={downloading} disabled={!selected.length || preparing} onClick={() => download(false)} className="h-11 rounded-full bg-home-brand px-[22px] text-[15px] font-semibold tracking-[-0.45px] text-foreground hover:bg-home-brand/85">{!downloading && <Image src="/images/weekly/f4a70.svg" alt="" width={18} height={18} />}내려받기</Button>
     </div>
   </section>;
