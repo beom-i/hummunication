@@ -28,7 +28,7 @@ export function SenderEditor({ index }: { index: number }) {
   const current = Math.min(page, count - 1);
   const { control, register, formState: { errors } } = useFormContext<WeeklyFormData>();
   const senderErrors = errors.senders?.[index];
-  const fields = [{ name: "name", label: "이름", placeholder: "이름을 입력해 주세요" }, { name: "generation", label: "기수", placeholder: "예: 40" }, { name: "group_name", label: "소속 순", placeholder: "소속 순 이름을 입력해 주세요" }, { name: "date", label: "파송 날짜", placeholder: "날짜를 입력해 주세요" }] as const;
+  const fields = [{ name: "name", label: "이름", placeholder: "이름을 입력해 주세요 (성 포함)" }, { name: "generation", label: "기수", placeholder: "예: 40" }, { name: "group_name", label: "소속 순", placeholder: "소속 순 이름을 입력해 주세요" }, { name: "date", label: "파송 날짜", placeholder: "날짜를 입력해 주세요" }] as const;
   return <ContentEditorLayout preview={
     <CardPreview label="파송자 카드뉴스 미리보기" navigationLabel="파송자 카드" index={current} count={count} onNavigate={setPage}>
       <div key={current} className="weekly-enter"><SenderCard index={index} page={current} /></div>

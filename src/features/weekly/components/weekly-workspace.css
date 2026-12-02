@@ -85,7 +85,7 @@
 .family-form-card [data-slot="field-label"] { font-size: 18px; font-weight: 700; }
 .family-form-card [data-slot="input"] { height: 41px; border-radius: 10px; font-size: 16px; }
 .family-form-card [data-slot="textarea"] { border-radius: 12px; }
-.family-form-card .answer-name { height: 28px; background: transparent; font-weight: 700; }
+.family-form-card .answer-name { height: 32px; font-weight: 700; }
 .family-form-card [data-slot="field-label"] { letter-spacing: -0.36px; }
 .family-form-card [data-slot="input"] { padding-inline: 14px; letter-spacing: -0.32px; }
 .family-form-card #family-name { font-weight: 700; }
@@ -129,6 +129,7 @@
   .weekly-preview-panel { padding: 16px; }
   .sermon-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .family-form-card { padding: 24px 20px; }
+  .weekly-editor-layout > .weekly-paged-preview { top: 52px; }
   .type-picker { margin-top: 40px; }
   .type-collage-stage { --card-width: 96px; --card-spacing: 47px; --card-top: 70px; }
   .type-picker .type-option { width: 18%; }
