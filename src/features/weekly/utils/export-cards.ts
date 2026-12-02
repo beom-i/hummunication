@@ -4,20 +4,21 @@ import { getFontEmbedCSS, toCanvas } from "html-to-image";
 
 // Finder order: 01 thumbnail, 02 cover, 03 sermon, 04 family (00 = shared cover), 05 sender.
 const filePrefixes = [["bulletin-thumbnail", "01"], ["bulletin-cover", "02"], ["sermon-", "03"], ["family-", "04"], ["sender-", "05"]];
-export function cardFileName(id: string, format: "png" | "jpeg") {
+export function cardFileName(id: string) {
   const prefix = filePrefixes.find(([start]) => id.startsWith(start))?.[1];
-  return `${prefix} ${id === "family-cover" ? "family-00" : id}.${format === "jpeg" ? "jpg" : "png"}`;
+  return `${prefix} ${id === "family-cover" ? "family-00" : id}.jpg`;
 }
 
-function canvasBytes(canvas: HTMLCanvasElement, format: "png" | "jpeg") {
-  const binary = atob(canvas.toDataURL(`image/${format}`, 0.95).split(",")[1]);
+function canvasBytes(canvas: HTMLCanvasElement) {
+  const binary = atob(canvas.toDataURL("image/jpeg", 0.95).split(",")[1]);
   return Uint8Array.from(binary, character => character.charCodeAt(0));
 }
 
-// 4x (2880×3600) for sharp text in feeds and on phones; no file-size cap by request.
-const exportScale = 4;
+// JPG only: textured cards stay small at high scales, where PNG grows past 10MB. scale 2–4 → 1440–2880px wide.
+export const exportScales = [2, 3, 4] as const;
+export type ExportScale = (typeof exportScales)[number];
 
-export async function exportCards(ids: string[], format: "png" | "jpeg", zip: boolean, date: string) {
+export async function exportCards(ids: string[], scale: ExportScale, zip: boolean, date: string) {
   await document.fonts.ready;
   const html = document.querySelector<HTMLElement>("[data-export-html]");
   if (!html || !ids.length) throw new Error("Preview unavailable");
@@ -35,11 +36,11 @@ export async function exportCards(ids: string[], format: "png" | "jpeg", zip: bo
       if (quality === 0.85 || quality === 0.65) image.setAttribute("href", (await preparePhoto(source, quality)).source);
     }));
     const width = Number(sheet.dataset.exportWidth), height = Number(sheet.dataset.exportHeight);
-    const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: exportScale, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
-    files.push({ name: cardFileName(id, format), data: canvasBytes(canvas, format) });
+    const canvas = await toCanvas(sheet, { width, height, canvasWidth: width, canvasHeight: height, pixelRatio: scale, fontEmbedCSS, includeStyleProperties, style: { transform: "none", position: "relative", left: "0", top: "0" } });
+    files.push({ name: cardFileName(id), data: canvasBytes(canvas) });
   }
   const data = zip ? storedZip(files) : files[0].data;
-  const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: zip ? "application/zip" : `image/${format}` }));
+  const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: zip ? "application/zip" : "image/jpeg" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = zip ? `hub-weekly-${date}.zip` : files[0].name;
