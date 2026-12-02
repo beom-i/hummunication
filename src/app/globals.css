@@ -131,7 +131,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-heading-motion, .home-hero-motion, .home-hero-light { animation: none; }
+  .home-heading-motion, .home-hero-motion { animation: none; }
   .bulletin-glow, .bulletin-arrow { transition: none; }
 }
 
@@ -303,8 +303,7 @@
   .weekly-enter, .weekly-page-enter, .result-check-fill { animation: none; }
 }
 .home-scene[data-entering="true"] .home-heading-motion,
-.home-scene[data-entering="true"] .home-hero-motion,
-.home-scene[data-entering="true"] .home-hero-light { animation-play-state: paused; }
+.home-scene[data-entering="true"] .home-hero-motion { animation-play-state: paused; }
 
 .home-scene[data-view="weekly"], .weekly-popover {
   --primary: #191f28;

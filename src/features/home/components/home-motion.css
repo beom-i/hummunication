@@ -1,6 +1,5 @@
 .home-heading-motion { animation: home-heading-in 520ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .home-hero-motion { animation: home-hero-in 730ms 150ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.home-hero-light { transform-origin: center; animation: home-light-in 1400ms 500ms ease-out both; }
 @keyframes home-heading-in {
   from { opacity: 0; translate: 0 10px; }
   to { opacity: 1; translate: 0 0; }
@@ -8,10 +7,6 @@
 @keyframes home-hero-in {
   from { opacity: 0; translate: 0 22px; }
   to { opacity: 1; translate: 0 0; }
-}
-@keyframes home-light-in {
-  from { opacity: 0; scale: 0.94; }
-  to { opacity: 1; scale: 1; }
 }
 /* Press spring: shrink fast on press, bounce back on release. */
 .press-spring { transition: transform 420ms cubic-bezier(0.34, 1.7, 0.5, 1), background-color 180ms, color 180ms; }
@@ -40,7 +35,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-heading-motion, .home-hero-motion, .home-hero-light { animation: none; }
+  .home-heading-motion, .home-hero-motion { animation: none; }
   .press-spring, .press-spring:active, .lineup-card, .lineup-card:hover, .lineup-card:active, .lineup-go { transition: none; transform: none; }
   .month-ring-fill { animation: none; stroke-dashoffset: var(--o); }
   .month-ring-count { animation: none; --month-count: var(--n); }
