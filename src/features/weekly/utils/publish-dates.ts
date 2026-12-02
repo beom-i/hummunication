@@ -8,3 +8,10 @@ export function upcomingPublishDates(now = new Date()) {
     return date.toISOString().slice(0, 10);
   });
 }
+
+// The bulletin covers last Sunday's sermon, so a new sermon date starts one week before the publish date.
+export function sermonDateFor(publishDate: string) {
+  const date = new Date(`${publishDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - 7);
+  return date.toISOString().slice(0, 10);
+}
