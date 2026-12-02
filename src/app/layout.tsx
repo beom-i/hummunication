@@ -18,8 +18,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "hummunication";
+const description = "커뮤팀 자동화 도구 — 강단 라인업 · 주보 · 카드뉴스 제작";
+
 export const metadata: Metadata = {
-  title: "hummunication",
+  title,
+  description,
+  applicationName: title,
+  openGraph: { title, description, siteName: title, locale: "ko_KR", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
