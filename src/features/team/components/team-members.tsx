@@ -35,7 +35,7 @@ async function fetchMembers(): Promise<Result<Member[]>> {
 
 // Keyed by member, so each open starts from that member's values without syncing state in effects.
 function MemberForm({ member, onClose, onSaved }: { member: Member | "new"; onClose: () => void; onSaved: () => Promise<void> }) {
-  const form = useForm<MemberFormData>({ resolver: zodResolver(memberSchema), mode: "onTouched", defaultValues: member === "new" ? memberDefaultValues : { team: member.team, name: member.name, email: member.email } });
+  const form = useForm<MemberFormData>({ resolver: zodResolver(memberSchema), mode: "onTouched", defaultValues: member === "new" ? memberDefaultValues : { team: member.team, name: member.name, email: member.email, birthday: member.birthday } });
   const { control, register, handleSubmit, setValue, formState: { errors, isSubmitting } } = form;
   const [file, name] = useWatch({ control, name: ["photo", "name"] });
   const preview = useMemo(() => file ? URL.createObjectURL(file) : null, [file]);
@@ -89,6 +89,7 @@ function MemberForm({ member, onClose, onSaved }: { member: Member | "new"; onCl
           </Field>
           <Field data-invalid={!!errors.name}><FieldLabel htmlFor="member-name">이름</FieldLabel><Input id="member-name" placeholder="이름을 입력해 주세요" {...register("name")} aria-invalid={!!errors.name} /><FieldError errors={[errors.name]} /></Field>
           <Field data-invalid={!!errors.email}><FieldLabel htmlFor="member-email">이메일</FieldLabel><Input id="member-email" type="email" placeholder="name@example.com" {...register("email")} aria-invalid={!!errors.email} /><FieldError errors={[errors.email]} /></Field>
+          <Field data-invalid={!!errors.birthday}><FieldLabel htmlFor="member-birthday">생일</FieldLabel><Input id="member-birthday" type="date" {...register("birthday")} aria-invalid={!!errors.birthday} /><FieldError errors={[errors.birthday]} /></Field>
           <FieldError errors={[errors.root]} />
           {confirmDelete
             ? <div className="flex items-center justify-end gap-2"><span className="mr-auto text-sm">이 팀원을 삭제할까요?</span><Button type="button" variant="outline" disabled={deleting} onClick={() => setConfirmDelete(false)}>취소</Button><Button type="button" variant="destructive" loading={deleting} onClick={remove}>삭제</Button></div>
@@ -146,6 +147,7 @@ export function TeamMembers() {
                     <PhotoSlot photo={member.photo} name={member.name} />
                     <h3 className="mt-4 text-[22px] leading-7 font-extrabold tracking-[-0.66px]">{member.name}</h3>
                     <p className="truncate text-sm leading-[17px] tracking-[-0.42px] text-muted-foreground">{member.email}</p>
+                    {member.birthday && <p className="mt-1 text-sm leading-[17px] tracking-[-0.42px] text-muted-foreground">생일 {Number(member.birthday.slice(5, 7))}월 {Number(member.birthday.slice(8, 10))}일</p>}
                     <Image src="/images/templates/bulletin-glow.svg" alt="" width={270} height={252} className="bulletin-glow pointer-events-none absolute -bottom-[180px] left-1/2 -z-10 max-w-none -translate-x-1/2" />
                     <button type="button" className="absolute inset-0 cursor-pointer rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${member.name} 정보 수정`} onClick={() => edit(member)} />
                   </Card>
