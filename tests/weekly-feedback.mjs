@@ -8,7 +8,7 @@ assert.ok(html.includes("<strong>"));
 const now = new Date("2026-11-14T03:00:00Z");
 const fresh = initialWeeklyValues(now);
 assert.equal(fresh.date, "2026-11-15");
-assert.equal(fresh.sermon.date, "2026-11-15");
+assert.equal(fresh.sermon.date, "2026-11-08", "The sermon is the previous Sunday's");
 assert.equal(fresh.sermon.title, "");
 fresh.sermon.title = "저장하지 않은 제목";
 assert.equal(initialWeeklyValues(now).sermon.title, "", "New work must not restore unsaved content");

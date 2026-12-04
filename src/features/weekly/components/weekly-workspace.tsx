@@ -19,6 +19,7 @@ import { WorkIntro } from "@/features/workspace/components/work-intro";
 import { useLeaveGuard } from "@/features/workspace/components/workspace-shell";
 import { useSidebar } from "@/components/ui/sidebar";
 import { bulletinHref } from "@/features/bulletins/utils/format";
+import { sermonDateFor } from "@/features/weekly/utils/publish-dates";
 import { allowBulletinEdit, canEditBulletin, endBulletinEdit } from "@/features/bulletins/utils/edit-session";
 import { FieldError } from "@/components/ui/field";
 import { WeeklyHeading, WeeklyFooter } from "./weekly-layout";
@@ -154,7 +155,7 @@ export function WeeklyWorkspace() {
   const next = async () => {
     if (step === 1) {
       if (!await check("date")) return;
-      if (!editingId) methods.setValue("sermon.date", getValues("date"));
+      if (!editingId) methods.setValue("sermon.date", sermonDateFor(getValues("date")));
       navigate(2);
       return;
     }
