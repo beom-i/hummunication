@@ -6,6 +6,12 @@ import { TemplateAsset, TemplateFrame } from "./template-frame";
 import { useSermonPages } from "./sermon-pages";
 import { CroppedPhoto } from "@/features/files/components/photo-crop";
 
+/** 제목을 따옴표로 감싼다. 사용자가 이미 넣은 바깥 따옴표는 지워서 겹치지 않게 한다. */
+const quoted = (title: string) => {
+  const bare = title.trim().replace(/^["“”']+|["“”']+$/g, "").trim();
+  return bare ? `"${bare}"` : "";
+};
+
 export function SermonCard({ index }: { index: number }) {
   const { control } = useFormContext<WeeklyFormData>();
   const sermon = useWatch({ control, name: "sermon" });
@@ -20,7 +26,7 @@ export function SermonCard({ index }: { index: number }) {
       <div className="sermon-cover-content" data-fit-height="675">
         <p className="sermon-cover-meta" data-fit-text>{sermon.date.replaceAll("-", ".")} HUB 주일 예배{sermon.speaker && <> | {sermon.speaker}</>}</p>
         <svg width="536" height="301" viewBox="0 0 536 301">{thumbnail && <CroppedPhoto source={thumbnail} edit={sermon.thumbnailEdit} aspect={16 / 9} width={536} height={301} label="설교 썸네일" />}</svg>
-        <p className="sermon-cover-title" data-fit-text>{sermon.title}{sermon.bible && <><br />({sermon.bible})</>}</p>
+        <p className="sermon-cover-title" data-fit-text>{quoted(sermon.title)}{sermon.bible && <><br />({sermon.bible})</>}</p>
       </div>
     </>}
     <div className="sermon-sheet-footer"><TemplateAsset name={index > 0 ? "79109.svg" : "22e8a.svg"} x={266} y={15} width={187.51} height={14.33} /></div>
