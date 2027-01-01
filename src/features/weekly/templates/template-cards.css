@@ -1,15 +1,23 @@
 .template-card { position: relative; }
 .template-sheet { position: absolute; top: 0; left: 0; width: 720px; overflow: hidden; transform: scale(var(--template-scale, 1)); transform-origin: top left; font-family: var(--font-card-body), sans-serif; }
 .template-sheet p, .template-sheet h3 { margin: 0; }
-.template-asset { position: absolute; display: block; transform-origin: top left; }
+.template-asset { position: absolute; display: block; }
 .template-asset img { display: block; max-width: none; }
-.bulletin-cover-card .template-sheet { background: var(--cover-paper); color: var(--sermon-red); }
-.template-card:where(.bulletin-card) p { position: absolute; left: 50%; width: 350px; transform: translateX(-50%); text-align: center; font-size: 40px; line-height: 1.325; }
-.bulletin-cover-card .bulletin-church { top: 162.61px; font-weight: 700; letter-spacing: -0.8px; }
-.bulletin-cover-card .bulletin-date { top: 759.39px; font-weight: 700; }
-.bulletin-thumbnail-card .template-sheet { color: var(--thumbnail-copy); background: var(--thumbnail-red); }
-.bulletin-thumbnail-card .bulletin-church { top: 126.906px; width: 397px; font-weight: 700; font-size: 90px; line-height: 110px; letter-spacing: 1.8px; white-space: nowrap; }
-.bulletin-thumbnail-card .bulletin-date { top: 380px; width: max-content; font-weight: 500; letter-spacing: -0.8px; }
+/* Figma places Pretendard 1px lower than the browser, so both .bulletin-date tops are Figma's y + 1. */
+.bulletin-date, .bulletin-church { position: absolute; left: 50%; width: max-content; transform: translateX(-50%); text-align: center; font-size: 40px; line-height: 1.325; }
+.bulletin-cover-card .template-sheet { background: var(--art-white); color: var(--cover-copy); }
+/* The church name and verse were painted into Figma's art (its text layers are hidden at 0% fill), so these values are measured from the art. */
+.bulletin-cover-card .bulletin-church { top: 143.2px; margin-left: -0.6px; font-weight: 700; letter-spacing: -1.35px; color: var(--cover-ink); }
+.bulletin-verse { position: absolute; top: 858px; left: 23px; font-size: 18px; line-height: 1.5; font-weight: 700; color: var(--art-white); }
+.bulletin-verse span { margin-left: 29.5px; letter-spacing: -0.9px; word-spacing: 3px; }
+.bulletin-cover-card .bulletin-date { top: 742px; font-weight: 700; }
+.bulletin-thumbnail-card .template-sheet { color: var(--thumbnail-copy); background: var(--thumbnail-orange); }
+.bulletin-thumbnail-card .bulletin-church { top: 124px; font-size: 90px; line-height: 110px; font-weight: 700; letter-spacing: 0.2px; color: var(--art-white); }
+.bulletin-thumbnail-card .bulletin-date { top: 381px; font-weight: 600; letter-spacing: -0.8px; }
+/* The dots keep Figma's gap to the text, so longer weeks ("12월 다섯째주") don't run into them. */
+.bulletin-dot { position: absolute; top: 23px; width: 8px; height: 8px; border-radius: 50%; background: var(--thumbnail-dot); }
+.bulletin-dot:first-child { right: calc(100% + 22.25px); }
+.bulletin-dot:last-child { left: calc(100% + 24px); }
 .bulletin-artwork .template-sheet { left: 50%; transform: translateX(-50%) scale(calc(var(--template-scale, 1) * 1.751)); transform-origin: top center; }
 .template-texture { position: absolute; display: flex; align-items: center; justify-content: center; }
 .template-texture > span { position: relative; flex: none; }

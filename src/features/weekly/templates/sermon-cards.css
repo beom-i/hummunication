@@ -9,15 +9,16 @@
 .sermon-rich-text u { text-decoration: underline; }
 .sermon-rich-text s { text-decoration: line-through; }
 .sermon-rich-text u s, .sermon-rich-text s u { text-decoration-line: underline line-through; }
-.sermon-sheet-body { position: absolute; left: 56px; top: 139px; width: 610px; height: 715px; overflow: hidden; }
-.sermon-offset-body { top: 140px; height: 714px; }
-.sermon-sheet-header { position: absolute; top: 0; left: 0; width: 720px; height: 100px; background: var(--sermon-red); }
-.sermon-sheet-footer { position: absolute; top: 855px; left: 0; width: 721px; height: 45px; background: var(--sermon-red); }
+.sermon-sheet-paper { position: absolute; left: 0; top: 100px; width: 720px; height: 754px; background: var(--sermon-body-paper); }
+.sermon-sheet-body { position: absolute; left: 55px; top: 140px; width: 610px; height: 714px; overflow: hidden; }
+.sermon-sheet-footer { position: absolute; top: 855px; left: 0; width: 721px; height: 45px; }
+.sermon-html-card .sermon-sheet-footer { background: var(--sermon-red); }
 .sermon-html-card .template-sheet { background: var(--sermon-body-paper); }
 .sermon-cover-card .template-sheet { background: var(--art-white); color: var(--sermon-cover-copy); }
-.sermon-cover-header { position: absolute; top: 0; left: 0; width: 721px; height: 155px; background: var(--sermon-red); }
 .sermon-cover-content { position: absolute; top: 492.94px; left: 0; width: 720px; padding: 50px 50px 25px; display: flex; flex-direction: column; align-items: center; gap: 40px; transform: translateY(-50%); background: var(--sermon-body-paper); }
-.sermon-cover-meta { width: 620px; font-size: 32px; line-height: normal; font-weight: 600; letter-spacing: -0.64px; text-align: center; overflow-wrap: anywhere; }
-.sermon-cover-title { width: 484px; font-size: 24px; line-height: 1.4; font-weight: 500; letter-spacing: -0.48px; text-align: center; overflow-wrap: anywhere; }
+.sermon-cover-meta { width: 620px; font-size: 32px; line-height: 1.1875; font-weight: 600; letter-spacing: -0.64px; text-align: center; overflow-wrap: anywhere; }
+/* Figma places these lines 1px lower than the browser. */
+.sermon-cover-title { position: relative; top: 1px; width: 484px; font-size: 24px; line-height: 1.4166666667; font-weight: 700; letter-spacing: -0.48px; text-align: center; overflow-wrap: anywhere; }
+.sermon-cover-title span { font-weight: 500; }
 .sermon-cover-content > svg { flex: none; }
 .sermon-measure { position: fixed; top: 0; left: -10000px; width: 610px; visibility: hidden; pointer-events: none; }

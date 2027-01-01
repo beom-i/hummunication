@@ -9,9 +9,18 @@ export function cardFileName(id: string) {
   return `${prefix} ${id === "family-cover" ? "family-00" : id}.jpg`;
 }
 
+// At 4x, 0.85 scores about 90 (SSIMULACRA2) at phone size, within 1 point of 0.9, and is about 20% smaller.
 function canvasBytes(canvas: HTMLCanvasElement) {
-  const binary = atob(canvas.toDataURL("image/jpeg", 0.95).split(",")[1]);
+  const binary = atob(canvas.toDataURL("image/jpeg", 0.85).split(",")[1]);
   return Uint8Array.from(binary, character => character.charCodeAt(0));
+}
+
+// html-to-image embeds only url() fonts. Without next/font's local() fallback face, letters Pretendard lacks
+// (Hebrew in sermons) switch fonts in the file and lines break differently from the preview.
+function localFontFaces() {
+  return Array.from(document.styleSheets).flatMap(sheet => { try { return Array.from(sheet.cssRules); } catch { return []; } })
+    .filter(rule => rule instanceof CSSFontFaceRule && !rule.style.getPropertyValue("src").includes("url("))
+    .map(rule => rule.cssText).join("\n");
 }
 
 // JPG only: textured cards stay small at high scales, where PNG grows past 10MB. scale 2–4 → 1440–2880px wide.
@@ -22,7 +31,7 @@ export async function exportCards(ids: string[], scale: ExportScale, zip: boolea
   await document.fonts.ready;
   const html = document.querySelector<HTMLElement>("[data-export-html]");
   if (!html || !ids.length) throw new Error("Preview unavailable");
-  const fontEmbedCSS = await getFontEmbedCSS(html.closest("section") ?? html);
+  const fontEmbedCSS = `${localFontFaces()}\n${await getFontEmbedCSS(html.closest("section") ?? html)}`;
   // html-to-image floors font-size and subtracts 0.1px; the shorthand preserves the measured size.
   const includeStyleProperties = ["font", ...Array.from(getComputedStyle(html)).filter(property => property !== "font-size")];
   const files = [];

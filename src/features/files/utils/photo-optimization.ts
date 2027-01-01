@@ -1,5 +1,6 @@
 export function photoOutputSize(width: number, height: number) {
-  const scale = Math.min(1, 2400 / Math.max(width, height));
+  // A 4x card shows a cropped photo at up to 2144px, so a smaller cap visibly softens exports.
+  const scale = Math.min(1, 4096 / Math.max(width, height));
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 

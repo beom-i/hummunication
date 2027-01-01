@@ -44,8 +44,8 @@ export function FamilyCard({ index, groupIndex = 0 }: { index: number; groupInde
   if (index === 0) {
     variant = "family-cover-card";
     // Fully static (the "27" badge is fixed by design) and built with Figma texture effects CSS can't reproduce,
-    // so the cover is Figma's own 720×900 render.
-    content = <TemplateAsset name="family-v2/cover.png" x={0} y={0} width={720} height={900} />;
+    // so the cover is Figma's own render, exported at 4x.
+    content = <TemplateAsset name="family-v2/cover.webp" x={0} y={0} width={720} height={900} />;
   } else if (index === 1) {
     variant = "family-photo-card";
     content = <>
@@ -54,8 +54,8 @@ export function FamilyCard({ index, groupIndex = 0 }: { index: number; groupInde
       <p className="family-photo-group" data-fit-width data-fit-text>{groupTitle(group.name)}</p>
       <TemplateAsset name="family-v2/photo-title-1.svg" x={205.9266} y={137} width={308.423} height={115.377} />
       <TemplateAsset name="family-v2/photo-title-2.svg" x={50} y={283.0474} width={619.783} height={117.953} />
-      <TemplateAsset name="family-v2/photo-welcome.png" x={45} y={53} width={111} height={17} />
-      <TemplateAsset name="family-v2/photo-new-family.png" x={531} y={53} width={143} height={17} />
+      <TemplateAsset name="family-v2/photo-welcome.svg" x={44.867} y={52.864} width={111} height={17} />
+      <TemplateAsset name="family-v2/photo-new-family.svg" x={530.982} y={52.864} width={143} height={17} />
       <svg className="family-photo-image" width="400" height="225" viewBox="0 0 400 225">{group.photo && <CroppedPhoto source={group.photo} edit={group.photo_edit} aspect={16 / 9} width={400} height={225} label="순 단체사진" />}</svg>
       <span className="family-photo-sprout"><TemplateAsset name="family-v2/photo-sprout.svg" x={-3.895} y={-5.475} width={67.6103} height={64.2693} /></span>
     </>;

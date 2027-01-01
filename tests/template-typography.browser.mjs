@@ -31,7 +31,7 @@ export async function verifyTemplateTypography(page) {
     });
     return { thumbnail: { fontSize: getComputedStyle(title).fontSize, width: title.offsetWidth, lineHeight: getComputedStyle(title).lineHeight }, paragraphs, prayers };
   });
-  assert.deepEqual(result.thumbnail, { fontSize: '90px', width: 397, lineHeight: '110px' }, 'The thumbnail variant must override the shared bulletin style');
+  assert.deepEqual(result.thumbnail, { fontSize: '90px', width: 390, lineHeight: '110px' }, 'The thumbnail variant must override the shared bulletin style');
   assert.equal(result.paragraphs.length, reference.sermonPages.length);
   reference.sermonPages.forEach((paragraphs, pageIndex) => {
     assert.equal(result.paragraphs[pageIndex].width, 610);

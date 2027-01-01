@@ -219,8 +219,9 @@
 }
 
 .home-theme, .weekly-popover {
-  --thumbnail-copy: #ebe5dd;
-  --thumbnail-red: #b4292f;
+  --thumbnail-copy: #fefde8;
+  --thumbnail-dot: #fbdece;
+  --thumbnail-orange: #f0683a;
 }
 
 /* Weekly workspace tokens are scoped so the existing auth screens keep their theme. */
@@ -240,7 +241,6 @@
   --art-ink: #191f28;
   --art-copy: #333d4b;
   --sermon-paper: #faf9f5;
-  --sermon-red: #b92330;
   --sermon-title: #7e1d24;
   --family-paper: #efeae4;
   --family-brown: #4a2e0a;
@@ -253,7 +253,6 @@
   --family-skeleton: #dcd5ca;
   --family-footer: #8a8178;
   --thumbnail-paper: #f2f4f6;
-  --cover-paper: #eae4d7;
   --export-hero: #000;
 }
 @theme inline {
@@ -323,11 +322,12 @@
   --collage-glow: #515151;
   --collage-dim: rgb(0 0 0 / 66%);
   --delete-overlay: rgb(0 0 0 / 40%);
-  --sermon-red: #af282d;
+  --sermon-red: #a7422c;
   --sermon-title: #7e1d24;
   --sermon-paper: #fbfaf6;
   --sermon-body-paper: #fffefb;
   --sermon-copy: #302d23;
   --sermon-cover-copy: #191716;
-  --cover-paper: #e9e4da;
+  --cover-copy: #f6eeee;
+  --cover-ink: #68362c;
 }
