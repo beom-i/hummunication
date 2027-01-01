@@ -71,13 +71,13 @@ try {
   assert.equal(output.size, originalBytes.length);
   assert.equal(output.source, `data:image/png;base64,${originalBytes.toString("base64")}`, "A small original must keep its bytes while returning an encoded raster source, never the input URL");
 } finally { Object.assign(globalThis, browser); URL.revokeObjectURL(originalUrl); }
-for (const [width, height] of [[4000, 2240], [2240, 4000], [1200, 800], [1, 1]]) {
+for (const [width, height] of [[8000, 4480], [4480, 8000], [1200, 800], [1, 1]]) {
   const output = photoOutputSize(width, height);
-  assert.ok(output.width > 0 && output.height > 0 && Math.max(output.width, output.height) <= 2400);
+  assert.ok(output.width > 0 && output.height > 0 && Math.max(output.width, output.height) <= 4096);
   assert.ok(output.width <= width && output.height <= height);
   assert.ok(Math.abs(output.width / output.height - width / height) < 0.01);
 }
-assert.deepEqual(photoOutputSize(4000, 2240), { width: 2400, height: 1344 });
+assert.deepEqual(photoOutputSize(8000, 4480), { width: 4096, height: 2294 });
 assert.equal(photoSizeLabel(1024), "1KB");
 assert.equal(photoSizeLabel(1024 * 1024), "1.00MB");
 console.log("Photo optimization preserves proportions, bounds dimensions and formats actual sizes.");
@@ -101,3 +101,7 @@ assert.ok(fittedCrop.x + fittedCrop.width <= legacyPhotoEdit.crop.x + legacyPhot
 assert.ok(fittedCrop.y + fittedCrop.height <= legacyPhotoEdit.crop.y + legacyPhotoEdit.crop.height + 0.00001);
 assert.ok(Math.abs(fittedCrop.width * legacyPhotoEdit.sourceHeight / (fittedCrop.height * legacyPhotoEdit.sourceWidth) - 16 / 9) < 0.00001);
 console.log("Legacy family crops remain readable and fit the final photo frame without losing original files.");
+
+const { unquoted } = await import("../src/features/bulletins/utils/format.ts");
+for (const [title, expected] of [["제목", "제목"], ['"제목"', "제목"], ["“제목”", "제목"], ["‘제목’", "제목"], ["다시 듣는 '복음'", "다시 듣는 '복음'"], ["“다시 듣는 '복음'”", "다시 듣는 '복음'"], ['"순종"과 "믿음"', '"순종"과 "믿음"'], ['""', ""]]) assert.equal(unquoted(title), expected);
+console.log("Sermon titles lose only the quotes that wrap the whole title.");

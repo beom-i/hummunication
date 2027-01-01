@@ -85,7 +85,7 @@ export function PhotoCropDialog({ source, edit, onApply, onClose, aspect = 16 / 
     if (!result.success || !hasPhotoAspect(result.data, aspect)) { setError("root", { message: "크롭 영역을 다시 조정해 주세요" }); return; }
     onApply(result.data); onClose();
   })();
-  let optimizationHint = "긴 변을 최대 2,400px로 조정해요.";
+  let optimizationHint = "긴 변을 최대 4,096px로 조정해요.";
   if (optimization === "original") optimizationHint = "원본 품질로 출력해요.";
   else if (optimized && !changed) optimizationHint = "이미 용량이 작은 사진이라 원본을 유지해요.";
   const bounds = dimensions ? photoGeometry(dimensions.width, dimensions.height, rotation) : null;

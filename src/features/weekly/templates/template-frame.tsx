@@ -33,11 +33,9 @@ export function TemplateFrame({ children, label, className = "", height = 900 }:
   </div>;
 }
 
-// Keep the downloaded SVG's native dimensions; scale its wrapper into the Figma slot.
-export function TemplateAsset({ name, x, y, width, height, nativeWidth = width, nativeHeight = height }: { name: string; x: number; y: number; width: number; height: number; nativeWidth?: number; nativeHeight?: number }) {
-  if (name.endsWith(".png")) {
-    const scale = Math.max(width / nativeWidth, height / nativeHeight);
-    return <span className="template-asset" style={{ left: x, top: y, width, height, overflow: "hidden" }}><span className="template-asset" style={{ left: (width - nativeWidth * scale) / 2, top: (height - nativeHeight * scale) / 2, transform: `scale(${scale})` }}><Image src={`/images/templates/${name}`} alt="" width={nativeWidth} height={nativeHeight} style={{ width: nativeWidth, height: nativeHeight }} unoptimized /></span></span>;
-  }
-  return <span className="template-asset" style={{ left: x, top: y, transform: `scale(${width / nativeWidth}, ${height / nativeHeight})` }}><Image src={`/images/templates/${name}`} alt="" width={nativeWidth} height={nativeHeight} style={{ width: nativeWidth, height: nativeHeight }} unoptimized /></span>;
+// Raster art (.webp) is stored at the largest export size (4x). Previews load a resized srcset;
+// overrideSrc keeps the full file in src, which is what html-to-image exports.
+export function TemplateAsset({ name, x, y, width, height }: { name: string; x: number; y: number; width: number; height: number }) {
+  const src = `/images/templates/${name}`;
+  return <span className="template-asset" style={{ left: x, top: y }}><Image src={src} alt="" width={width} height={height} style={{ width, height }} {...(name.endsWith(".webp") ? { overrideSrc: src, sizes: "540px" } : { unoptimized: true })} /></span>;
 }

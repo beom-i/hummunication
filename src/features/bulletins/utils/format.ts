@@ -8,3 +8,6 @@ export function bulletinTitle(date: string) {
 }
 
 export const bulletinHref = (date: string) => `/bulletins?date=${encodeURIComponent(date)}`;
+
+/** 카드가 제목을 따옴표로 감싸므로, 제목 전체를 감싼 따옴표만 벗긴다. 제목 안의 따옴표는 그대로 둔다. */
+export const unquoted = (title: string) => title.trim().replace(/^(?:["“”]([^"“”]*)["“”]|['‘’]([^'‘’]*)['‘’])$/, "$1$2").trim();
